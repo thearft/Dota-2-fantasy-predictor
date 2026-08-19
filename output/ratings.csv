@@ -1,0 +1,17 @@
+team,team_id,opendota_name,elo_raw,elo_at_event,glicko2_rating,glicko2_rd,games,last_game,idle_days,roster_overlap,flags
+TEAM VISION,9572001,TEAM VISION,2022.1,2022.1,1852.7,38.4,471,2026-07-20,23.8,4/5,
+Team Yandex,9823272,Team Yandex,1965.6,1965.6,1829.8,39.6,295,2026-07-19,24.1,4/5,
+Team Falcons,9247354,Team Falcons,1904.2,1904.2,1815.5,36.7,448,2026-08-04,8.9,4/5,unmapped_players=1
+BetBoom Team,8255888,BoomBoys,1879.3,1879.3,1795.2,34.8,517,2026-08-04,8.9,5/5,
+Team Spirit,7119388,Team Spirit,1827.8,1827.8,1759.0,38.8,420,2026-07-16,27.1,4/5,
+Team Liquid,2163,Team Liquid,1806.0,1806.0,1746.8,36.3,515,2026-08-04,8.7,5/5,
+Aurora Gaming,9467224,Aurora Gaming,1800.5,1800.5,1765.5,38.9,514,2026-07-15,28.1,4/5,
+1w Team,8291895,Tundra Esports,1760.6,1760.6,1707.2,35.8,500,2026-08-03,9.2,5/5,
+Vici Gaming,726228,Vici Gaming,1737.0,1737.0,1668.1,34.2,182,2026-08-04,8.7,5/5,
+OG,2586976,OG,1705.2,1705.2,1641.8,39.2,415,2026-08-03,9.0,4/5,
+Nigma Galaxy,10136357,Nigma Galaxy ,1697.9,1697.9,1673.7,43.1,58,2026-08-02,10.2,5/5,
+Xtreme Gaming,8261500,Xtreme Gaming,1664.3,1664.3,1652.5,37.1,434,2026-08-03,9.1,5/5,
+LGD Gaming,10150538,LGD Gaming,1657.4,1657.4,1683.8,37.7,87,2026-08-04,8.7,4/5,unmapped_players=1
+Team Resilience,9699158,tearlaments,1623.7,1623.7,1592.2,53.1,120,2026-08-03,9.1,3/5,
+GamerLegion,9964962,GamerLegion,1612.9,1612.9,1578.7,39.8,371,2026-08-03,9.0,4/5,
+HULIGANI,10149530,HULIGANI,1512.2,1512.2,1522.7,53.4,37,2026-08-02,10.9,5/5,

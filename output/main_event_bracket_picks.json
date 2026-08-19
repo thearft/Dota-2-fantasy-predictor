@@ -1,0 +1,156 @@
+{
+  "ratings only": {
+    "picks": [
+      [
+        "UBQF1",
+        "Team Spirit",
+        0.51187
+      ],
+      [
+        "UBQF2",
+        "TEAM VISION",
+        0.60018
+      ],
+      [
+        "UBQF3",
+        "Team Yandex",
+        0.51663
+      ],
+      [
+        "UBQF4",
+        "Team Falcons",
+        0.5773
+      ],
+      [
+        "UBSF1",
+        "TEAM VISION",
+        0.37149
+      ],
+      [
+        "UBSF2",
+        "Team Falcons",
+        0.29202
+      ],
+      [
+        "UBF",
+        "TEAM VISION",
+        0.22127
+      ],
+      [
+        "LBR1A",
+        "BetBoom Team",
+        0.31296
+      ],
+      [
+        "LBR1B",
+        "Team Liquid",
+        0.27727
+      ],
+      [
+        "LBQFA",
+        "BetBoom Team",
+        0.1565
+      ],
+      [
+        "LBQFB",
+        "Team Spirit",
+        0.14247
+      ],
+      [
+        "LBSF",
+        "BetBoom Team",
+        0.12104
+      ],
+      [
+        "LBF",
+        "Team Falcons",
+        0.1404
+      ],
+      [
+        "GF",
+        "TEAM VISION",
+        0.25767
+      ]
+    ],
+    "E_hits": 4.49907,
+    "E_points": 1851.228,
+    "p7plus": 0.21351
+  },
+  "with head-to-head": {
+    "picks": [
+      [
+        "UBQF1",
+        "Team Spirit",
+        0.51602
+      ],
+      [
+        "UBQF2",
+        "TEAM VISION",
+        0.62026
+      ],
+      [
+        "UBQF3",
+        "Team Yandex",
+        0.53168
+      ],
+      [
+        "UBQF4",
+        "Team Falcons",
+        0.61239
+      ],
+      [
+        "UBSF1",
+        "TEAM VISION",
+        0.37464
+      ],
+      [
+        "UBSF2",
+        "Team Falcons",
+        0.31271
+      ],
+      [
+        "UBF",
+        "TEAM VISION",
+        0.22574
+      ],
+      [
+        "LBR1A",
+        "BetBoom Team",
+        0.31644
+      ],
+      [
+        "LBR1B",
+        "Nigma Galaxy",
+        0.27818
+      ],
+      [
+        "LBQFA",
+        "BetBoom Team",
+        0.16191
+      ],
+      [
+        "LBQFB",
+        "Team Spirit",
+        0.14038
+      ],
+      [
+        "LBSF",
+        "BetBoom Team",
+        0.12239
+      ],
+      [
+        "LBF",
+        "Team Falcons",
+        0.15023
+      ],
+      [
+        "GF",
+        "TEAM VISION",
+        0.26314
+      ]
+    ],
+    "E_hits": 4.626110000000001,
+    "E_points": 1932.804,
+    "p7plus": 0.22502
+  }
+}

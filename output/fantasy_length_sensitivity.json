@@ -1,0 +1,86 @@
+{
+  "core": [
+    {
+      "label": "as measured",
+      "scores": {
+        "1w Team": 24239.813344042715,
+        "Team Spirit": 27317.251373476523,
+        "TEAM VISION": 26131.24747901888,
+        "BetBoom Team": 26716.130017812236,
+        "Team Liquid": 25012.09614580918,
+        "Team Yandex": 24799.9534907523,
+        "Nigma Galaxy": 23780.837080520538,
+        "Team Falcons": 25554.22895194632
+      }
+    },
+    {
+      "label": "length-adjusted",
+      "scores": {
+        "1w Team": 22724.69343491081,
+        "Team Spirit": 26917.292591020258,
+        "TEAM VISION": 24602.911642501458,
+        "BetBoom Team": 24961.057513474043,
+        "Team Liquid": 23871.07475476607,
+        "Team Yandex": 23486.08052939143,
+        "Nigma Galaxy": 22303.099889838082,
+        "Team Falcons": 23158.17069977591
+      }
+    }
+  ],
+  "mid": [
+    {
+      "label": "as measured",
+      "scores": {
+        "1w Team": 23057.845568062465,
+        "Team Spirit": 22269.379876470004,
+        "TEAM VISION": 22127.389185728938,
+        "BetBoom Team": 23930.046469536606,
+        "Team Liquid": 22653.194370656587,
+        "Team Yandex": 23043.87756612446,
+        "Nigma Galaxy": 23665.326131765676,
+        "Team Falcons": 23744.812362199733
+      }
+    },
+    {
+      "label": "length-adjusted",
+      "scores": {
+        "1w Team": 22774.743365274302,
+        "Team Spirit": 21826.21066504028,
+        "TEAM VISION": 21962.979575194036,
+        "BetBoom Team": 23295.409339692946,
+        "Team Liquid": 22518.1279764267,
+        "Team Yandex": 22534.592670399357,
+        "Nigma Galaxy": 22452.683093540756,
+        "Team Falcons": 22789.5544587302
+      }
+    }
+  ],
+  "support": [
+    {
+      "label": "as measured",
+      "scores": {
+        "1w Team": 13176.27461443132,
+        "Team Spirit": 13859.02553699458,
+        "TEAM VISION": 16502.48007281607,
+        "BetBoom Team": 12712.363903255904,
+        "Team Liquid": 12609.72947431829,
+        "Team Yandex": 14965.202229345501,
+        "Nigma Galaxy": 13894.847538292346,
+        "Team Falcons": 13475.982544244285
+      }
+    },
+    {
+      "label": "length-adjusted",
+      "scores": {
+        "1w Team": 11607.649161601468,
+        "Team Spirit": 12746.494998706827,
+        "TEAM VISION": 12982.062094967261,
+        "BetBoom Team": 11243.897144667562,
+        "Team Liquid": 12214.1143808723,
+        "Team Yandex": 13635.811144042833,
+        "Nigma Galaxy": 11892.058863155735,
+        "Team Falcons": 11500.20494363548
+      }
+    }
+  ]
+}

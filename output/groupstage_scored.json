@@ -1,0 +1,445 @@
+{
+  "n_series": 44,
+  "glicko2": {
+    "log_loss": 0.5935340443103206,
+    "brier": 0.2028668609551877,
+    "accuracy": 0.7045454545454546,
+    "beats_coin_flip": true
+  },
+  "elo": {
+    "log_loss": 0.5768038383257502,
+    "brier": 0.19876680470037983,
+    "accuracy": 0.6818181818181818,
+    "beats_coin_flip": true
+  },
+  "coin_flip": {
+    "log_loss": 0.6931471805599452,
+    "brier": 0.25,
+    "accuracy": 0.5
+  },
+  "advance_table": {
+    "n": 16,
+    "log_loss": 0.39843516054495415,
+    "brier": 0.12218625000000001,
+    "accuracy": 0.875,
+    "coin_flip_log_loss": 0.6931471805599453,
+    "hits": [
+      "TEAM VISION",
+      "Team Yandex",
+      "Team Falcons",
+      "BetBoom Team",
+      "Team Spirit",
+      "Team Liquid",
+      "1w Team",
+      "LGD Gaming",
+      "Vici Gaming",
+      "Xtreme Gaming",
+      "OG",
+      "Team Resilience",
+      "GamerLegion",
+      "HULIGANI"
+    ],
+    "misses": [
+      "Aurora Gaming (60% -> out)",
+      "Nigma Galaxy (36% -> advanced)"
+    ]
+  },
+  "series_detail": [
+    {
+      "a": "Team Falcons",
+      "b": "LGD Gaming",
+      "p_elo": 0.79787393426281,
+      "p_glicko": 0.6472616444972847,
+      "y": 1.0,
+      "score": "2-1",
+      "round": 1
+    },
+    {
+      "a": "Nigma Galaxy",
+      "b": "1w Team",
+      "p_elo": 0.4149157077987875,
+      "p_glicko": 0.4616642601933776,
+      "y": 0.0,
+      "score": "0-2",
+      "round": 1
+    },
+    {
+      "a": "Team Resilience",
+      "b": "TEAM VISION",
+      "p_elo": 0.09397903822970023,
+      "p_glicko": 0.23098713027658055,
+      "y": 0.0,
+      "score": "1-2",
+      "round": 1
+    },
+    {
+      "a": "OG",
+      "b": "BetBoom Team",
+      "p_elo": 0.2766604267214672,
+      "p_glicko": 0.3300528901975512,
+      "y": 0.0,
+      "score": "0-2",
+      "round": 1
+    },
+    {
+      "a": "Team Liquid",
+      "b": "Vici Gaming",
+      "p_elo": 0.593462879049021,
+      "p_glicko": 0.5896364935418448,
+      "y": 1.0,
+      "score": "2-0",
+      "round": 1
+    },
+    {
+      "a": "Aurora Gaming",
+      "b": "GamerLegion",
+      "p_elo": 0.738257385447334,
+      "p_glicko": 0.7031689875393946,
+      "y": 1.0,
+      "score": "2-0",
+      "round": 1
+    },
+    {
+      "a": "Team Yandex",
+      "b": "HULIGANI",
+      "p_elo": 0.931044491963168,
+      "p_glicko": 0.8058877071203802,
+      "y": 1.0,
+      "score": "2-0",
+      "round": 1
+    },
+    {
+      "a": "Team Spirit",
+      "b": "Xtreme Gaming",
+      "p_elo": 0.7113037321316964,
+      "p_glicko": 0.6201147636159732,
+      "y": 1.0,
+      "score": "2-0",
+      "round": 1
+    },
+    {
+      "a": "BetBoom Team",
+      "b": "1w Team",
+      "p_elo": 0.6575604426992516,
+      "p_glicko": 0.5999859269518805,
+      "y": 1.0,
+      "score": "2-1",
+      "round": 2
+    },
+    {
+      "a": "Team Resilience",
+      "b": "LGD Gaming",
+      "p_elo": 0.45398585355453513,
+      "p_glicko": 0.3968867825975162,
+      "y": 0.0,
+      "score": "1-2",
+      "round": 2
+    },
+    {
+      "a": "OG",
+      "b": "Nigma Galaxy",
+      "p_elo": 0.5099914090525177,
+      "p_glicko": 0.46353450503006705,
+      "y": 0.0,
+      "score": "0-2",
+      "round": 2
+    },
+    {
+      "a": "Team Falcons",
+      "b": "TEAM VISION",
+      "p_elo": 0.3434378632419446,
+      "p_glicko": 0.4573815798249231,
+      "y": 0.0,
+      "score": "1-2",
+      "round": 2
+    },
+    {
+      "a": "Vici Gaming",
+      "b": "HULIGANI",
+      "p_elo": 0.7768547645719583,
+      "p_glicko": 0.6607282952792035,
+      "y": 1.0,
+      "score": "2-1",
+      "round": 2
+    },
+    {
+      "a": "Xtreme Gaming",
+      "b": "GamerLegion",
+      "p_elo": 0.5699485218456981,
+      "p_glicko": 0.5839614487439795,
+      "y": 0.0,
+      "score": "0-2",
+      "round": 2
+    },
+    {
+      "a": "Team Liquid",
+      "b": "Team Yandex",
+      "p_elo": 0.29319380834532405,
+      "p_glicko": 0.40574821287399343,
+      "y": 1.0,
+      "score": "2-1",
+      "round": 2
+    },
+    {
+      "a": "Team Spirit",
+      "b": "Aurora Gaming",
+      "p_elo": 0.5373078116362906,
+      "p_glicko": 0.4925448224168534,
+      "y": 1.0,
+      "score": "2-0",
+      "round": 2
+    },
+    {
+      "a": "Nigma Galaxy",
+      "b": "LGD Gaming",
+      "p_elo": 0.5552371819739306,
+      "p_glicko": 0.4884315812277098,
+      "y": 1.0,
+      "score": "2-0",
+      "round": 3
+    },
+    {
+      "a": "BetBoom Team",
+      "b": "TEAM VISION",
+      "p_elo": 0.3129770604274456,
+      "p_glicko": 0.4342782284212215,
+      "y": 0.0,
+      "score": "0-2",
+      "round": 3
+    },
+    {
+      "a": "Team Falcons",
+      "b": "1w Team",
+      "p_elo": 0.6879796415332633,
+      "p_glicko": 0.6222187676008512,
+      "y": 0.0,
+      "score": "1-2",
+      "round": 3
+    },
+    {
+      "a": "OG",
+      "b": "Team Resilience",
+      "p_elo": 0.6099406531316578,
+      "p_glicko": 0.5563109641118408,
+      "y": 0.0,
+      "score": "0-2",
+      "round": 3
+    },
+    {
+      "a": "Vici Gaming",
+      "b": "GamerLegion",
+      "p_elo": 0.6642661697492143,
+      "p_glicko": 0.6014108680007155,
+      "y": 1.0,
+      "score": "2-1",
+      "round": 3
+    },
+    {
+      "a": "Team Liquid",
+      "b": "Team Spirit",
+      "p_elo": 0.470190569116663,
+      "p_glicko": 0.4859961477040613,
+      "y": 0.0,
+      "score": "1-2",
+      "round": 3
+    },
+    {
+      "a": "Xtreme Gaming",
+      "b": "HULIGANI",
+      "p_elo": 0.6980551758569757,
+      "p_glicko": 0.6442708789857343,
+      "y": 1.0,
+      "score": "2-0",
+      "round": 3
+    },
+    {
+      "a": "Aurora Gaming",
+      "b": "Team Yandex",
+      "p_elo": 0.286861786216501,
+      "p_glicko": 0.4267406858882816,
+      "y": 1.0,
+      "score": "2-1",
+      "round": 3
+    },
+    {
+      "a": "OG",
+      "b": "HULIGANI",
+      "p_elo": 0.7440919283524198,
+      "p_glicko": 0.6328099626640928,
+      "y": 1.0,
+      "score": "2-1",
+      "round": 4
+    },
+    {
+      "a": "Team Falcons",
+      "b": "GamerLegion",
+      "p_elo": 0.8361740734545688,
+      "p_glicko": 0.7499673525223205,
+      "y": 1.0,
+      "score": "2-1",
+      "round": 4
+    },
+    {
+      "a": "Xtreme Gaming",
+      "b": "LGD Gaming",
+      "p_elo": 0.5094440536936277,
+      "p_glicko": 0.4641141886891703,
+      "y": 0.0,
+      "score": "1-2",
+      "round": 4
+    },
+    {
+      "a": "Team Resilience",
+      "b": "Team Yandex",
+      "p_elo": 0.12705184282596524,
+      "p_glicko": 0.25081023983725736,
+      "y": 0.0,
+      "score": "1-2",
+      "round": 4
+    },
+    {
+      "a": "Vici Gaming",
+      "b": "Nigma Galaxy",
+      "p_elo": 0.5533408966851234,
+      "p_glicko": 0.4935772386512236,
+      "y": 0.0,
+      "score": "0-2",
+      "round": 4
+    },
+    {
+      "a": "Team Liquid",
+      "b": "1w Team",
+      "p_elo": 0.5618626080186919,
+      "p_glicko": 0.5454041387875972,
+      "y": 1.0,
+      "score": "2-1",
+      "round": 4
+    },
+    {
+      "a": "BetBoom Team",
+      "b": "Aurora Gaming",
+      "p_elo": 0.6063990786866598,
+      "p_glicko": 0.5340688038010021,
+      "y": 0.0,
+      "score": "0-2",
+      "round": 4
+    },
+    {
+      "a": "Team Spirit",
+      "b": "TEAM VISION",
+      "p_elo": 0.2545149693385176,
+      "p_glicko": 0.39395467684757535,
+      "y": 0.0,
+      "score": "0-2",
+      "round": 4
+    },
+    {
+      "a": "Team Resilience",
+      "b": "Xtreme Gaming",
+      "p_elo": 0.44462742320620846,
+      "p_glicko": 0.4316121704355632,
+      "y": 1.0,
+      "score": "2-0",
+      "round": 5
+    },
+    {
+      "a": "OG",
+      "b": "GamerLegion",
+      "p_elo": 0.6240009943208609,
+      "p_glicko": 0.5718954884118145,
+      "y": 0.0,
+      "score": "0-2",
+      "round": 5
+    },
+    {
+      "a": "Vici Gaming",
+      "b": "LGD Gaming",
+      "p_elo": 0.6074494889930104,
+      "p_glicko": 0.4819608896235979,
+      "y": 0.0,
+      "score": "0-2",
+      "round": 5
+    },
+    {
+      "a": "BetBoom Team",
+      "b": "Team Falcons",
+      "p_elo": 0.4659625433788341,
+      "p_glicko": 0.4766778162674667,
+      "y": 0.0,
+      "score": "1-2",
+      "round": 5
+    },
+    {
+      "a": "Team Yandex",
+      "b": "1w Team",
+      "p_elo": 0.7567794511641026,
+      "p_glicko": 0.6375171283843919,
+      "y": 0.0,
+      "score": "1-2",
+      "round": 5
+    },
+    {
+      "a": "Team Liquid",
+      "b": "Aurora Gaming",
+      "p_elo": 0.5075281590783319,
+      "p_glicko": 0.4785426258690185,
+      "y": 1.0,
+      "score": "2-1",
+      "round": 5
+    },
+    {
+      "a": "Team Spirit",
+      "b": "Nigma Galaxy",
+      "p_elo": 0.6714032776284025,
+      "p_glicko": 0.5965855122572268,
+      "y": 0.0,
+      "score": "0-2",
+      "round": 5
+    },
+    {
+      "a": "Vici Gaming",
+      "b": "Team Falcons",
+      "p_elo": 0.2844635311555774,
+      "p_glicko": 0.3360825404193094,
+      "y": 0.0,
+      "score": "0-2",
+      "round": 6
+    },
+    {
+      "a": "BetBoom Team",
+      "b": "Aurora Gaming",
+      "p_elo": 0.6063990786866598,
+      "p_glicko": 0.5340688038010021,
+      "y": 1.0,
+      "score": "2-0",
+      "round": 6
+    },
+    {
+      "a": "Team Resilience",
+      "b": "Team Spirit",
+      "p_elo": 0.2441586493857481,
+      "p_glicko": 0.3176781368059149,
+      "y": 0.0,
+      "score": "1-2",
+      "round": 6
+    },
+    {
+      "a": "GamerLegion",
+      "b": "1w Team",
+      "p_elo": 0.30713983374768533,
+      "p_glicko": 0.35619990695635,
+      "y": 0.0,
+      "score": "0-2",
+      "round": 6
+    },
+    {
+      "a": "Team Yandex",
+      "b": "LGD Gaming",
+      "p_elo": 0.8492450770059145,
+      "p_glicko": 0.6621094196669819,
+      "y": 1.0,
+      "score": "2-1",
+      "round": 6
+    }
+  ]
+}

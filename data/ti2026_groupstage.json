@@ -1,0 +1,1213 @@
+{
+  "league_id": 19719,
+  "teams": {
+    "9247354": "Team Falcons",
+    "10150538": "LGD Gaming",
+    "10136357": "Nigma Galaxy ",
+    "10150413": "Iron Wing",
+    "5017210": "Team Resilience",
+    "9572001": "TEAM VISION",
+    "8255888": "BoomBoys",
+    "2586976": "OG",
+    "2163": "Team Liquid",
+    "726228": "Vici Gaming",
+    "9964962": "GamerLegion",
+    "9467224": "Aurora Gaming",
+    "9823272": "Team Yandex",
+    "10149530": "HULIGANI",
+    "7119388": "Team Spirit",
+    "8261500": "Xtreme Gaming"
+  },
+  "n_games": 109,
+  "series": [
+    {
+      "series_id": 1130024,
+      "start_time": 1786590206,
+      "n_games": 3,
+      "team_a": 9247354,
+      "team_b": 10150538,
+      "score_a": 2,
+      "score_b": 1,
+      "winner": 9247354,
+      "match_ids": [
+        8942993144,
+        8943034557,
+        8943072784
+      ],
+      "round": 1,
+      "record_a": [
+        0,
+        0
+      ],
+      "record_b": [
+        0,
+        0
+      ]
+    },
+    {
+      "series_id": 1130028,
+      "start_time": 1786591134,
+      "n_games": 2,
+      "team_a": 10136357,
+      "team_b": 10150413,
+      "score_a": 0,
+      "score_b": 2,
+      "winner": 10150413,
+      "match_ids": [
+        8943000927,
+        8943038404
+      ],
+      "round": 1,
+      "record_a": [
+        0,
+        0
+      ],
+      "record_b": [
+        0,
+        0
+      ]
+    },
+    {
+      "series_id": 1130027,
+      "start_time": 1786592010,
+      "n_games": 3,
+      "team_a": 5017210,
+      "team_b": 9572001,
+      "score_a": 1,
+      "score_b": 2,
+      "winner": 9572001,
+      "match_ids": [
+        8943010675,
+        8943053016,
+        8943098449
+      ],
+      "round": 1,
+      "record_a": [
+        0,
+        0
+      ],
+      "record_b": [
+        0,
+        0
+      ]
+    },
+    {
+      "series_id": 1130032,
+      "start_time": 1786592330,
+      "n_games": 2,
+      "team_a": 2586976,
+      "team_b": 8255888,
+      "score_a": 0,
+      "score_b": 2,
+      "winner": 8255888,
+      "match_ids": [
+        8943013334,
+        8943055466
+      ],
+      "round": 1,
+      "record_a": [
+        0,
+        0
+      ],
+      "record_b": [
+        0,
+        0
+      ]
+    },
+    {
+      "series_id": 1130045,
+      "start_time": 1786600669,
+      "n_games": 2,
+      "team_a": 2163,
+      "team_b": 726228,
+      "score_a": 2,
+      "score_b": 0,
+      "winner": 2163,
+      "match_ids": [
+        8943091110,
+        8943148045
+      ],
+      "round": 1,
+      "record_a": [
+        0,
+        0
+      ],
+      "record_b": [
+        0,
+        0
+      ]
+    },
+    {
+      "series_id": 1130047,
+      "start_time": 1786601346,
+      "n_games": 2,
+      "team_a": 9467224,
+      "team_b": 9964962,
+      "score_a": 2,
+      "score_b": 0,
+      "winner": 9467224,
+      "match_ids": [
+        8943097729,
+        8943171995
+      ],
+      "round": 1,
+      "record_a": [
+        0,
+        0
+      ],
+      "record_b": [
+        0,
+        0
+      ]
+    },
+    {
+      "series_id": 1130053,
+      "start_time": 1786605492,
+      "n_games": 2,
+      "team_a": 9823272,
+      "team_b": 10149530,
+      "score_a": 2,
+      "score_b": 0,
+      "winner": 9823272,
+      "match_ids": [
+        8943142948,
+        8943182700
+      ],
+      "round": 1,
+      "record_a": [
+        0,
+        0
+      ],
+      "record_b": [
+        0,
+        0
+      ]
+    },
+    {
+      "series_id": 1130051,
+      "start_time": 1786605530,
+      "n_games": 2,
+      "team_a": 7119388,
+      "team_b": 8261500,
+      "score_a": 2,
+      "score_b": 0,
+      "winner": 7119388,
+      "match_ids": [
+        8943143428,
+        8943200897
+      ],
+      "round": 1,
+      "record_a": [
+        0,
+        0
+      ],
+      "record_b": [
+        0,
+        0
+      ]
+    },
+    {
+      "series_id": 1130060,
+      "start_time": 1786610593,
+      "n_games": 3,
+      "team_a": 8255888,
+      "team_b": 10150413,
+      "score_a": 2,
+      "score_b": 1,
+      "winner": 8255888,
+      "match_ids": [
+        8943202720,
+        8943278347,
+        8943357930
+      ],
+      "round": 2,
+      "record_a": [
+        1,
+        0
+      ],
+      "record_b": [
+        1,
+        0
+      ]
+    },
+    {
+      "series_id": 1130063,
+      "start_time": 1786612632,
+      "n_games": 3,
+      "team_a": 5017210,
+      "team_b": 10150538,
+      "score_a": 1,
+      "score_b": 2,
+      "winner": 10150538,
+      "match_ids": [
+        8943235603,
+        8943332564,
+        8943466067
+      ],
+      "round": 2,
+      "record_a": [
+        0,
+        1
+      ],
+      "record_b": [
+        0,
+        1
+      ]
+    },
+    {
+      "series_id": 1130066,
+      "start_time": 1786613552,
+      "n_games": 2,
+      "team_a": 2586976,
+      "team_b": 10136357,
+      "score_a": 0,
+      "score_b": 2,
+      "winner": 10136357,
+      "match_ids": [
+        8943244303,
+        8943324841
+      ],
+      "round": 2,
+      "record_a": [
+        0,
+        1
+      ],
+      "record_b": [
+        0,
+        1
+      ]
+    },
+    {
+      "series_id": 1130069,
+      "start_time": 1786615605,
+      "n_games": 3,
+      "team_a": 9247354,
+      "team_b": 9572001,
+      "score_a": 1,
+      "score_b": 2,
+      "winner": 9572001,
+      "match_ids": [
+        8943267925,
+        8943364918,
+        8943477775
+      ],
+      "round": 2,
+      "record_a": [
+        1,
+        0
+      ],
+      "record_b": [
+        1,
+        0
+      ]
+    },
+    {
+      "series_id": 1130279,
+      "start_time": 1786672825,
+      "n_games": 3,
+      "team_a": 726228,
+      "team_b": 10149530,
+      "score_a": 2,
+      "score_b": 1,
+      "winner": 726228,
+      "match_ids": [
+        8944475901,
+        8944521919,
+        8944566156
+      ],
+      "round": 2,
+      "record_a": [
+        0,
+        1
+      ],
+      "record_b": [
+        0,
+        1
+      ]
+    },
+    {
+      "series_id": 1130282,
+      "start_time": 1786672883,
+      "n_games": 2,
+      "team_a": 8261500,
+      "team_b": 9964962,
+      "score_a": 0,
+      "score_b": 2,
+      "winner": 9964962,
+      "match_ids": [
+        8944476051,
+        8944506550
+      ],
+      "round": 2,
+      "record_a": [
+        0,
+        1
+      ],
+      "record_b": [
+        0,
+        1
+      ]
+    },
+    {
+      "series_id": 1130281,
+      "start_time": 1786672925,
+      "n_games": 3,
+      "team_a": 2163,
+      "team_b": 9823272,
+      "score_a": 2,
+      "score_b": 1,
+      "winner": 2163,
+      "match_ids": [
+        8944475950,
+        8944525313,
+        8944570404
+      ],
+      "round": 2,
+      "record_a": [
+        1,
+        0
+      ],
+      "record_b": [
+        1,
+        0
+      ]
+    },
+    {
+      "series_id": 1130278,
+      "start_time": 1786672933,
+      "n_games": 2,
+      "team_a": 7119388,
+      "team_b": 9467224,
+      "score_a": 2,
+      "score_b": 0,
+      "winner": 7119388,
+      "match_ids": [
+        8944475884,
+        8944521792
+      ],
+      "round": 2,
+      "record_a": [
+        1,
+        0
+      ],
+      "record_b": [
+        1,
+        0
+      ]
+    },
+    {
+      "series_id": 1130301,
+      "start_time": 1786680697,
+      "n_games": 2,
+      "team_a": 10136357,
+      "team_b": 10150538,
+      "score_a": 2,
+      "score_b": 0,
+      "winner": 10136357,
+      "match_ids": [
+        8944553935,
+        8944602781
+      ],
+      "round": 3,
+      "record_a": [
+        1,
+        1
+      ],
+      "record_b": [
+        1,
+        1
+      ]
+    },
+    {
+      "series_id": 1130305,
+      "start_time": 1786682030,
+      "n_games": 2,
+      "team_a": 8255888,
+      "team_b": 9572001,
+      "score_a": 0,
+      "score_b": 2,
+      "winner": 9572001,
+      "match_ids": [
+        8944565060,
+        8944612322
+      ],
+      "round": 3,
+      "record_a": [
+        2,
+        0
+      ],
+      "record_b": [
+        2,
+        0
+      ]
+    },
+    {
+      "series_id": 1130309,
+      "start_time": 1786686441,
+      "n_games": 3,
+      "team_a": 9247354,
+      "team_b": 10150413,
+      "score_a": 1,
+      "score_b": 2,
+      "winner": 10150413,
+      "match_ids": [
+        8944611964,
+        8944695348,
+        8944764687
+      ],
+      "round": 3,
+      "record_a": [
+        1,
+        1
+      ],
+      "record_b": [
+        1,
+        1
+      ]
+    },
+    {
+      "series_id": 1130312,
+      "start_time": 1786687826,
+      "n_games": 2,
+      "team_a": 2586976,
+      "team_b": 5017210,
+      "score_a": 0,
+      "score_b": 2,
+      "winner": 5017210,
+      "match_ids": [
+        8944628326,
+        8944692094
+      ],
+      "round": 3,
+      "record_a": [
+        0,
+        2
+      ],
+      "record_b": [
+        0,
+        2
+      ]
+    },
+    {
+      "series_id": 1130317,
+      "start_time": 1786691652,
+      "n_games": 3,
+      "team_a": 726228,
+      "team_b": 9964962,
+      "score_a": 2,
+      "score_b": 1,
+      "winner": 726228,
+      "match_ids": [
+        8944676424,
+        8944742846,
+        8944834423
+      ],
+      "round": 3,
+      "record_a": [
+        1,
+        1
+      ],
+      "record_b": [
+        1,
+        1
+      ]
+    },
+    {
+      "series_id": 1130320,
+      "start_time": 1786692382,
+      "n_games": 3,
+      "team_a": 2163,
+      "team_b": 7119388,
+      "score_a": 1,
+      "score_b": 2,
+      "winner": 7119388,
+      "match_ids": [
+        8944680063,
+        8944752572,
+        8944819470
+      ],
+      "round": 3,
+      "record_a": [
+        2,
+        0
+      ],
+      "record_b": [
+        2,
+        0
+      ]
+    },
+    {
+      "series_id": 1130324,
+      "start_time": 1786696586,
+      "n_games": 2,
+      "team_a": 8261500,
+      "team_b": 10149530,
+      "score_a": 2,
+      "score_b": 0,
+      "winner": 8261500,
+      "match_ids": [
+        8944738770,
+        8944814087
+      ],
+      "round": 3,
+      "record_a": [
+        0,
+        2
+      ],
+      "record_b": [
+        0,
+        2
+      ]
+    },
+    {
+      "series_id": 1130328,
+      "start_time": 1786703093,
+      "n_games": 3,
+      "team_a": 9467224,
+      "team_b": 9823272,
+      "score_a": 2,
+      "score_b": 1,
+      "winner": 9467224,
+      "match_ids": [
+        8944841068,
+        8944931337,
+        8945052416
+      ],
+      "round": 3,
+      "record_a": [
+        1,
+        1
+      ],
+      "record_b": [
+        1,
+        1
+      ]
+    },
+    {
+      "series_id": 1130536,
+      "start_time": 1786759216,
+      "n_games": 3,
+      "team_a": 2586976,
+      "team_b": 10149530,
+      "score_a": 2,
+      "score_b": 1,
+      "winner": 2586976,
+      "match_ids": [
+        8946161801,
+        8946227017,
+        8946283971
+      ],
+      "round": 4,
+      "record_a": [
+        0,
+        3
+      ],
+      "record_b": [
+        0,
+        3
+      ]
+    },
+    {
+      "series_id": 1130534,
+      "start_time": 1786759222,
+      "n_games": 3,
+      "team_a": 9247354,
+      "team_b": 9964962,
+      "score_a": 2,
+      "score_b": 1,
+      "winner": 9247354,
+      "match_ids": [
+        8946161660,
+        8946228708,
+        8946285985
+      ],
+      "round": 4,
+      "record_a": [
+        1,
+        2
+      ],
+      "record_b": [
+        1,
+        2
+      ]
+    },
+    {
+      "series_id": 1130535,
+      "start_time": 1786759285,
+      "n_games": 3,
+      "team_a": 8261500,
+      "team_b": 10150538,
+      "score_a": 1,
+      "score_b": 2,
+      "winner": 10150538,
+      "match_ids": [
+        8946161784,
+        8946231092,
+        8946288549
+      ],
+      "round": 4,
+      "record_a": [
+        1,
+        2
+      ],
+      "record_b": [
+        1,
+        2
+      ]
+    },
+    {
+      "series_id": 1130533,
+      "start_time": 1786759328,
+      "n_games": 3,
+      "team_a": 5017210,
+      "team_b": 9823272,
+      "score_a": 1,
+      "score_b": 2,
+      "winner": 9823272,
+      "match_ids": [
+        8946161629,
+        8946228107,
+        8946260898
+      ],
+      "round": 4,
+      "record_a": [
+        1,
+        2
+      ],
+      "record_b": [
+        1,
+        2
+      ]
+    },
+    {
+      "series_id": 1130559,
+      "start_time": 1786771584,
+      "n_games": 2,
+      "team_a": 726228,
+      "team_b": 10136357,
+      "score_a": 0,
+      "score_b": 2,
+      "winner": 10136357,
+      "match_ids": [
+        8946303764,
+        8946386614
+      ],
+      "round": 4,
+      "record_a": [
+        2,
+        1
+      ],
+      "record_b": [
+        2,
+        1
+      ]
+    },
+    {
+      "series_id": 1130564,
+      "start_time": 1786773738,
+      "n_games": 3,
+      "team_a": 2163,
+      "team_b": 10150413,
+      "score_a": 2,
+      "score_b": 1,
+      "winner": 2163,
+      "match_ids": [
+        8946337070,
+        8946414154,
+        8946495628
+      ],
+      "round": 4,
+      "record_a": [
+        2,
+        1
+      ],
+      "record_b": [
+        2,
+        1
+      ]
+    },
+    {
+      "series_id": 1130566,
+      "start_time": 1786774196,
+      "n_games": 2,
+      "team_a": 8255888,
+      "team_b": 9467224,
+      "score_a": 0,
+      "score_b": 2,
+      "winner": 9467224,
+      "match_ids": [
+        8946343023,
+        8946416702
+      ],
+      "round": 4,
+      "record_a": [
+        2,
+        1
+      ],
+      "record_b": [
+        2,
+        1
+      ]
+    },
+    {
+      "series_id": 1130567,
+      "start_time": 1786774766,
+      "n_games": 2,
+      "team_a": 7119388,
+      "team_b": 9572001,
+      "score_a": 0,
+      "score_b": 2,
+      "winner": 9572001,
+      "match_ids": [
+        8946351114,
+        8946428867
+      ],
+      "round": 4,
+      "record_a": [
+        3,
+        0
+      ],
+      "record_b": [
+        3,
+        0
+      ]
+    },
+    {
+      "series_id": 1130619,
+      "start_time": 1786786408,
+      "n_games": 2,
+      "team_a": 5017210,
+      "team_b": 8261500,
+      "score_a": 2,
+      "score_b": 0,
+      "winner": 5017210,
+      "match_ids": [
+        8946552436,
+        8946650558
+      ],
+      "round": 5,
+      "record_a": [
+        1,
+        3
+      ],
+      "record_b": [
+        1,
+        3
+      ]
+    },
+    {
+      "series_id": 1130622,
+      "start_time": 1786786469,
+      "n_games": 2,
+      "team_a": 2586976,
+      "team_b": 9964962,
+      "score_a": 0,
+      "score_b": 2,
+      "winner": 9964962,
+      "match_ids": [
+        8946563158,
+        8946649932
+      ],
+      "round": 5,
+      "record_a": [
+        1,
+        3
+      ],
+      "record_b": [
+        1,
+        3
+      ]
+    },
+    {
+      "series_id": 1130625,
+      "start_time": 1786786867,
+      "n_games": 2,
+      "team_a": 726228,
+      "team_b": 10150538,
+      "score_a": 0,
+      "score_b": 2,
+      "winner": 10150538,
+      "match_ids": [
+        8946572751,
+        8946690366
+      ],
+      "round": 5,
+      "record_a": [
+        2,
+        2
+      ],
+      "record_b": [
+        2,
+        2
+      ]
+    },
+    {
+      "series_id": 1130641,
+      "start_time": 1786790506,
+      "n_games": 3,
+      "team_a": 8255888,
+      "team_b": 9247354,
+      "score_a": 1,
+      "score_b": 2,
+      "winner": 9247354,
+      "match_ids": [
+        8946648249,
+        8946758310,
+        8946889239
+      ],
+      "round": 5,
+      "record_a": [
+        2,
+        2
+      ],
+      "record_b": [
+        2,
+        2
+      ]
+    },
+    {
+      "series_id": 1130665,
+      "start_time": 1786794277,
+      "n_games": 3,
+      "team_a": 9823272,
+      "team_b": 10150413,
+      "score_a": 1,
+      "score_b": 2,
+      "winner": 10150413,
+      "match_ids": [
+        8946735226,
+        8946872708,
+        8947008125
+      ],
+      "round": 5,
+      "record_a": [
+        2,
+        2
+      ],
+      "record_b": [
+        2,
+        2
+      ]
+    },
+    {
+      "series_id": 1130669,
+      "start_time": 1786794757,
+      "n_games": 3,
+      "team_a": 2163,
+      "team_b": 9467224,
+      "score_a": 2,
+      "score_b": 1,
+      "winner": 2163,
+      "match_ids": [
+        8946740853,
+        8946860406,
+        8946996385
+      ],
+      "round": 5,
+      "record_a": [
+        3,
+        1
+      ],
+      "record_b": [
+        3,
+        1
+      ]
+    },
+    {
+      "series_id": 1130710,
+      "start_time": 1786798574,
+      "n_games": 2,
+      "team_a": 7119388,
+      "team_b": 10136357,
+      "score_a": 0,
+      "score_b": 2,
+      "winner": 10136357,
+      "match_ids": [
+        8946858055,
+        8947050343
+      ],
+      "round": 5,
+      "record_a": [
+        3,
+        1
+      ],
+      "record_b": [
+        3,
+        1
+      ]
+    },
+    {
+      "series_id": 1130919,
+      "start_time": 1786845606,
+      "n_games": 2,
+      "team_a": 726228,
+      "team_b": 9247354,
+      "score_a": 0,
+      "score_b": 2,
+      "winner": 9247354,
+      "match_ids": [
+        8947983249,
+        8948040486
+      ],
+      "round": 6,
+      "record_a": [
+        2,
+        3
+      ],
+      "record_b": [
+        3,
+        2
+      ]
+    },
+    {
+      "series_id": 1130934,
+      "start_time": 1786849200,
+      "n_games": 2,
+      "team_a": 8255888,
+      "team_b": 9467224,
+      "score_a": 2,
+      "score_b": 0,
+      "winner": 8255888,
+      "match_ids": [
+        8948026518,
+        8948094765
+      ],
+      "round": 6,
+      "record_a": [
+        2,
+        3
+      ],
+      "record_b": [
+        3,
+        2
+      ]
+    },
+    {
+      "series_id": 1130941,
+      "start_time": 1786854758,
+      "n_games": 3,
+      "team_a": 5017210,
+      "team_b": 7119388,
+      "score_a": 1,
+      "score_b": 2,
+      "winner": 7119388,
+      "match_ids": [
+        8948094346,
+        8948151326,
+        8948235815
+      ],
+      "round": 6,
+      "record_a": [
+        2,
+        3
+      ],
+      "record_b": [
+        3,
+        2
+      ]
+    },
+    {
+      "series_id": 1130950,
+      "start_time": 1786859192,
+      "n_games": 2,
+      "team_a": 9964962,
+      "team_b": 10150413,
+      "score_a": 0,
+      "score_b": 2,
+      "winner": 10150413,
+      "match_ids": [
+        8948155771,
+        8948244379
+      ],
+      "round": 6,
+      "record_a": [
+        2,
+        3
+      ],
+      "record_b": [
+        3,
+        2
+      ]
+    },
+    {
+      "series_id": 1130974,
+      "start_time": 1786867685,
+      "n_games": 3,
+      "team_a": 9823272,
+      "team_b": 10150538,
+      "score_a": 2,
+      "score_b": 1,
+      "winner": 9823272,
+      "match_ids": [
+        8948311007,
+        8948420293,
+        8948533452
+      ],
+      "round": 6,
+      "record_a": [
+        2,
+        3
+      ],
+      "record_b": [
+        3,
+        2
+      ]
+    }
+  ],
+  "round_shape": [
+    8,
+    8,
+    8,
+    8,
+    7,
+    5
+  ],
+  "swiss_record": {
+    "9247354": "3-2",
+    "10150538": "3-2",
+    "10150413": "3-2",
+    "10136357": "4-1",
+    "9572001": "4-0",
+    "5017210": "2-3",
+    "8255888": "2-3",
+    "2586976": "1-4",
+    "2163": "4-1",
+    "726228": "2-3",
+    "9467224": "3-2",
+    "9964962": "2-3",
+    "9823272": "2-3",
+    "10149530": "0-4",
+    "7119388": "3-2",
+    "8261500": "1-4"
+  },
+  "final_record": {
+    "9247354": "4-2",
+    "10150538": "3-3",
+    "10136357": "4-1",
+    "10150413": "4-2",
+    "5017210": "2-4",
+    "9572001": "4-0",
+    "2586976": "1-4",
+    "8255888": "3-3",
+    "2163": "4-1",
+    "726228": "2-4",
+    "9467224": "3-3",
+    "9964962": "2-4",
+    "9823272": "3-3",
+    "10149530": "0-4",
+    "7119388": "4-2",
+    "8261500": "1-4"
+  },
+  "direct_to_playoffs": [
+    {
+      "team_id": 10136357,
+      "team": "Nigma Galaxy "
+    },
+    {
+      "team_id": 9572001,
+      "team": "TEAM VISION"
+    },
+    {
+      "team_id": 2163,
+      "team": "Team Liquid"
+    }
+  ],
+  "via_elimination_round": [
+    {
+      "team_id": 9247354,
+      "team": "Team Falcons"
+    },
+    {
+      "team_id": 8255888,
+      "team": "BoomBoys"
+    },
+    {
+      "team_id": 7119388,
+      "team": "Team Spirit"
+    },
+    {
+      "team_id": 10150413,
+      "team": "Iron Wing"
+    },
+    {
+      "team_id": 9823272,
+      "team": "Team Yandex"
+    }
+  ],
+  "playoff_field": [
+    {
+      "team_id": 10136357,
+      "team": "Nigma Galaxy "
+    },
+    {
+      "team_id": 9572001,
+      "team": "TEAM VISION"
+    },
+    {
+      "team_id": 2163,
+      "team": "Team Liquid"
+    },
+    {
+      "team_id": 9247354,
+      "team": "Team Falcons"
+    },
+    {
+      "team_id": 8255888,
+      "team": "BoomBoys"
+    },
+    {
+      "team_id": 7119388,
+      "team": "Team Spirit"
+    },
+    {
+      "team_id": 10150413,
+      "team": "Iron Wing"
+    },
+    {
+      "team_id": 9823272,
+      "team": "Team Yandex"
+    }
+  ],
+  "eliminated": [
+    {
+      "team_id": 10150538,
+      "team": "LGD Gaming",
+      "record": "3-3"
+    },
+    {
+      "team_id": 5017210,
+      "team": "Team Resilience",
+      "record": "2-4"
+    },
+    {
+      "team_id": 2586976,
+      "team": "OG",
+      "record": "1-4"
+    },
+    {
+      "team_id": 726228,
+      "team": "Vici Gaming",
+      "record": "2-4"
+    },
+    {
+      "team_id": 9964962,
+      "team": "GamerLegion",
+      "record": "2-4"
+    },
+    {
+      "team_id": 9467224,
+      "team": "Aurora Gaming",
+      "record": "3-3"
+    },
+    {
+      "team_id": 10149530,
+      "team": "HULIGANI",
+      "record": "0-4"
+    },
+    {
+      "team_id": 8261500,
+      "team": "Xtreme Gaming",
+      "record": "1-4"
+    }
+  ]
+}

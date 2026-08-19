@@ -1,0 +1,376 @@
+{
+  "protocol": {
+    "folds_total": 13,
+    "folds_tuning": 6,
+    "folds_validation": 7,
+    "step_days": 30,
+    "note": "tuning and validation folds are disjoint"
+  },
+  "tuned_params": {
+    "k_factor": 24.0,
+    "decay_rate_per_week": 0.02,
+    "roster_shock_alpha": 0.0,
+    "tier_weight_unknown": 0.2,
+    "pred_scale": 635.7
+  },
+  "elo_validation": {
+    "n": 3217,
+    "log_loss": 0.6844578245982689,
+    "brier": 0.24553575350121618,
+    "accuracy": 0.5383898041653714,
+    "scale": 635.7019152581915
+  },
+  "elo_default_params": {
+    "n": 3217,
+    "log_loss": 0.7066628310678178,
+    "brier": 0.25375626469075124,
+    "accuracy": 0.5418091389493317,
+    "scale": 400.0
+  },
+  "per_tier": {
+    "showmatch": {
+      "n": 49,
+      "log_loss": 0.6937949725222021,
+      "brier": 0.25032388475063094,
+      "accuracy": 0.40816326530612246,
+      "beats_coin_flip": false
+    },
+    "tier1": {
+      "n": 291,
+      "log_loss": 0.6679492849069489,
+      "brier": 0.23591109383088255,
+      "accuracy": 0.6082474226804123,
+      "beats_coin_flip": true
+    },
+    "tier1_qualifier": {
+      "n": 333,
+      "log_loss": 0.6668137854273206,
+      "brier": 0.23740809953038525,
+      "accuracy": 0.5645645645645646,
+      "beats_coin_flip": true
+    },
+    "tier2": {
+      "n": 63,
+      "log_loss": 0.7017622675006318,
+      "brier": 0.2522222885466733,
+      "accuracy": 0.5555555555555556,
+      "beats_coin_flip": false
+    },
+    "tier2_qualifier": {
+      "n": 78,
+      "log_loss": 0.6568067462998162,
+      "brier": 0.2312454752468549,
+      "accuracy": 0.6538461538461539,
+      "beats_coin_flip": true
+    },
+    "tier3": {
+      "n": 498,
+      "log_loss": 0.6664493779523167,
+      "brier": 0.2369620114958435,
+      "accuracy": 0.5923694779116466,
+      "beats_coin_flip": true
+    },
+    "tier3_qualifier": {
+      "n": 68,
+      "log_loss": 0.7282486259697181,
+      "brier": 0.2661782593279132,
+      "accuracy": 0.5,
+      "beats_coin_flip": false
+    },
+    "unknown": {
+      "n": 1837,
+      "log_loss": 0.6938639029796967,
+      "brier": 0.25034364104806917,
+      "accuracy": 0.5073489384866631,
+      "beats_coin_flip": false
+    }
+  },
+  "per_tier_glicko": {
+    "showmatch": {
+      "n": 49,
+      "log_loss": 0.710323685132257,
+      "brier": 0.2581343724102474,
+      "accuracy": 0.46938775510204084,
+      "beats_coin_flip": false
+    },
+    "tier1": {
+      "n": 291,
+      "log_loss": 0.6420284641191447,
+      "brier": 0.22491765494991767,
+      "accuracy": 0.6288659793814433,
+      "beats_coin_flip": true
+    },
+    "tier1_qualifier": {
+      "n": 333,
+      "log_loss": 0.6665917016562921,
+      "brier": 0.2366814444474858,
+      "accuracy": 0.5915915915915916,
+      "beats_coin_flip": true
+    },
+    "tier2": {
+      "n": 63,
+      "log_loss": 0.6781224497104614,
+      "brier": 0.24257135163282756,
+      "accuracy": 0.5555555555555556,
+      "beats_coin_flip": true
+    },
+    "tier2_qualifier": {
+      "n": 78,
+      "log_loss": 0.6547931513157408,
+      "brier": 0.23129324579066135,
+      "accuracy": 0.6282051282051282,
+      "beats_coin_flip": true
+    },
+    "tier3": {
+      "n": 498,
+      "log_loss": 0.6546102604939638,
+      "brier": 0.23116907734710976,
+      "accuracy": 0.6224899598393574,
+      "beats_coin_flip": true
+    },
+    "tier3_qualifier": {
+      "n": 68,
+      "log_loss": 0.7179147347766431,
+      "brier": 0.2618665642024563,
+      "accuracy": 0.4411764705882353,
+      "beats_coin_flip": false
+    },
+    "unknown": {
+      "n": 1837,
+      "log_loss": 0.6893107259095661,
+      "brier": 0.24800058600258731,
+      "accuracy": 0.5296679368535656,
+      "beats_coin_flip": true
+    }
+  },
+  "glicko2_validation": {
+    "n": 3217,
+    "temperature": 2.049,
+    "log_loss": 0.6771789479648003,
+    "brier": 0.24207137536072781,
+    "accuracy": 0.5595275101025801
+  },
+  "baselines": {
+    "model": {
+      "log_loss": 0.6844578245982689,
+      "brier": 0.24553575350121618,
+      "accuracy": 0.5383898041653714,
+      "n": 3217
+    },
+    "coin_flip": {
+      "log_loss": 0.6931471805599453,
+      "brier": 0.25,
+      "accuracy": 0.5
+    },
+    "higher_rating": {
+      "accuracy": 0.5383898041653714
+    },
+    "market_odds": null
+  },
+  "brier_decomposition": {
+    "reliability": 0.0012301216744414608,
+    "resolution": 0.00513828198158019,
+    "uncertainty": 0.24969154289812368,
+    "base_rate": 0.5175629468448866
+  },
+  "reliability": [
+    {
+      "bin": "0.0-0.1",
+      "n": 0,
+      "predicted": null,
+      "observed": null
+    },
+    {
+      "bin": "0.1-0.2",
+      "n": 2,
+      "predicted": 0.1759351194383139,
+      "observed": 0.0
+    },
+    {
+      "bin": "0.2-0.3",
+      "n": 45,
+      "predicted": 0.26344644343790324,
+      "observed": 0.26666666666666666
+    },
+    {
+      "bin": "0.3-0.4",
+      "n": 213,
+      "predicted": 0.3629641503602022,
+      "observed": 0.4272300469483568
+    },
+    {
+      "bin": "0.4-0.5",
+      "n": 1265,
+      "predicted": 0.46113178432953955,
+      "observed": 0.49486166007905136
+    },
+    {
+      "bin": "0.5-0.6",
+      "n": 1258,
+      "predicted": 0.5325578313124523,
+      "observed": 0.5135135135135135
+    },
+    {
+      "bin": "0.6-0.7",
+      "n": 284,
+      "predicted": 0.6400237296435817,
+      "observed": 0.6408450704225352
+    },
+    {
+      "bin": "0.7-0.8",
+      "n": 118,
+      "predicted": 0.7415327754430852,
+      "observed": 0.7372881355932204
+    },
+    {
+      "bin": "0.8-0.9",
+      "n": 31,
+      "predicted": 0.8342229345917742,
+      "observed": 0.6451612903225806
+    },
+    {
+      "bin": "0.9-1.0",
+      "n": 1,
+      "predicted": 0.9032028963984216,
+      "observed": 1.0
+    }
+  ],
+  "beats_coin_flip": true,
+  "tuning_trials": [
+    {
+      "k_factor": 24,
+      "decay_rate_per_week": 0.02,
+      "roster_shock_alpha": 0.0,
+      "tier_weight_unknown": 0.2,
+      "pred_scale": 635.7,
+      "log_loss": 0.6809594029298549,
+      "n": 4667
+    },
+    {
+      "k_factor": 24,
+      "decay_rate_per_week": 0.04,
+      "roster_shock_alpha": 0.0,
+      "tier_weight_unknown": 0.2,
+      "pred_scale": 632.0,
+      "log_loss": 0.6809596979930767,
+      "n": 4667
+    },
+    {
+      "k_factor": 24,
+      "decay_rate_per_week": 0.0,
+      "roster_shock_alpha": 0.0,
+      "tier_weight_unknown": 0.2,
+      "pred_scale": 641.8,
+      "log_loss": 0.6810045971003589,
+      "n": 4667
+    },
+    {
+      "k_factor": 24,
+      "decay_rate_per_week": 0.08,
+      "roster_shock_alpha": 0.0,
+      "tier_weight_unknown": 0.2,
+      "pred_scale": 628.7,
+      "log_loss": 0.6810327728797299,
+      "n": 4667
+    },
+    {
+      "k_factor": 32,
+      "decay_rate_per_week": 0.02,
+      "roster_shock_alpha": 0.0,
+      "tier_weight_unknown": 0.2,
+      "pred_scale": 745.1,
+      "log_loss": 0.6811085036920698,
+      "n": 4667
+    },
+    {
+      "k_factor": 32,
+      "decay_rate_per_week": 0.04,
+      "roster_shock_alpha": 0.0,
+      "tier_weight_unknown": 0.2,
+      "pred_scale": 740.7,
+      "log_loss": 0.6811096572584974,
+      "n": 4667
+    },
+    {
+      "k_factor": 24,
+      "decay_rate_per_week": 0.12,
+      "roster_shock_alpha": 0.0,
+      "tier_weight_unknown": 0.2,
+      "pred_scale": 628.3,
+      "log_loss": 0.6811496172071393,
+      "n": 4667
+    },
+    {
+      "k_factor": 16,
+      "decay_rate_per_week": 0.02,
+      "roster_shock_alpha": 0.0,
+      "tier_weight_unknown": 0.2,
+      "pred_scale": 519.5,
+      "log_loss": 0.6811515957373653,
+      "n": 4667
+    },
+    {
+      "k_factor": 16,
+      "decay_rate_per_week": 0.04,
+      "roster_shock_alpha": 0.0,
+      "tier_weight_unknown": 0.2,
+      "pred_scale": 516.7,
+      "log_loss": 0.6811516566582448,
+      "n": 4667
+    },
+    {
+      "k_factor": 32,
+      "decay_rate_per_week": 0.0,
+      "roster_shock_alpha": 0.0,
+      "tier_weight_unknown": 0.2,
+      "pred_scale": 752.6,
+      "log_loss": 0.6811565026532531,
+      "n": 4667
+    },
+    {
+      "k_factor": 16,
+      "decay_rate_per_week": 0.0,
+      "roster_shock_alpha": 0.0,
+      "tier_weight_unknown": 0.2,
+      "pred_scale": 524.0,
+      "log_loss": 0.6811899116495107,
+      "n": 4667
+    },
+    {
+      "k_factor": 32,
+      "decay_rate_per_week": 0.08,
+      "roster_shock_alpha": 0.0,
+      "tier_weight_unknown": 0.2,
+      "pred_scale": 737.0,
+      "log_loss": 0.681190879282471,
+      "n": 4667
+    },
+    {
+      "k_factor": 16,
+      "decay_rate_per_week": 0.08,
+      "roster_shock_alpha": 0.0,
+      "tier_weight_unknown": 0.2,
+      "pred_scale": 513.9,
+      "log_loss": 0.6812119791075608,
+      "n": 4667
+    },
+    {
+      "k_factor": 32,
+      "decay_rate_per_week": 0.04,
+      "roster_shock_alpha": 0.0,
+      "tier_weight_unknown": 0.1,
+      "pred_scale": 697.4,
+      "log_loss": 0.6812625737172608,
+      "n": 4667
+    },
+    {
+      "k_factor": 32,
+      "decay_rate_per_week": 0.02,
+      "roster_shock_alpha": 0.0,
+      "tier_weight_unknown": 0.1,
+      "pred_scale": 701.8,
+      "log_loss": 0.681264326480437,
+      "n": 4667
+    }
+  ]
+}

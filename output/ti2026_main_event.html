@@ -1,0 +1,942 @@
+<title>Shanghai Aegis Forecast</title>
+<style>
+  /* ---------- tokens: complete light palette on bare :root ---------- */
+  :root{
+    --ground:#EFEEE7;
+    --surface:#FAF9F4;
+    --surface-2:#E7E5DB;
+    --ink:#1D1F22;
+    --ink-soft:#5C5F60;
+    --ink-faint:#868885;
+    --rule:#D5D3C7;
+    --rule-soft:#E3E1D7;
+    --brass:#8C6E22;
+    --brass-bright:#B8912F;
+    --brass-wash:#EDE4CB;
+    --radiant:#3F6E42;
+    --radiant-wash:#DCE7DA;
+    --dire:#9C4236;
+    --dire-wash:#F0DCD8;
+    --shadow:0 1px 2px rgba(29,31,34,.06),0 8px 24px -16px rgba(29,31,34,.28);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#15171A;
+      --surface:#1D2024;
+      --surface-2:#262A2F;
+      --ink:#E9E7DE;
+      --ink-soft:#A2A49F;
+      --ink-faint:#7C7E7B;
+      --rule:#33383D;
+      --rule-soft:#282C31;
+      --brass:#D9B44A;
+      --brass-bright:#EDCA6A;
+      --brass-wash:#332B14;
+      --radiant:#83B471;
+      --radiant-wash:#1F2A1E;
+      --dire:#DB7C6A;
+      --dire-wash:#2E1D1A;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -16px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#15171A;
+    --surface:#1D2024;
+    --surface-2:#262A2F;
+    --ink:#E9E7DE;
+    --ink-soft:#A2A49F;
+    --ink-faint:#7C7E7B;
+    --rule:#33383D;
+    --rule-soft:#282C31;
+    --brass:#D9B44A;
+    --brass-bright:#EDCA6A;
+    --brass-wash:#332B14;
+    --radiant:#83B471;
+    --radiant-wash:#1F2A1E;
+    --dire:#DB7C6A;
+    --dire-wash:#2E1D1A;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -16px rgba(0,0,0,.7);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--ground);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    font-size:16px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px 96px;}
+  .col{max-width:70ch;}
+
+  /* ---------- type ---------- */
+  h1,h2,h3,h4{
+    font-family:'Iowan Old Style','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;
+    font-weight:600;text-wrap:balance;margin:0;letter-spacing:-.01em;
+  }
+  h1{font-size:clamp(2.4rem,6vw,3.9rem);line-height:1.03;letter-spacing:-.025em;}
+  h2{font-size:clamp(1.55rem,3vw,2.1rem);line-height:1.12;}
+  h3{font-size:1.18rem;line-height:1.25;}
+  h4{font-size:1rem;line-height:1.3;}
+  p{margin:0;}
+  a{color:var(--brass);text-underline-offset:3px;text-decoration-thickness:1px;}
+  a:focus-visible,summary:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:3px;}
+  strong{font-weight:650;}
+  .mono{font-family:ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;}
+  .eyebrow{
+    font-family:ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace;
+    font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);
+    display:flex;align-items:center;gap:12px;margin:0;
+  }
+  .eyebrow::after{content:"";flex:1;height:1px;background:var(--rule);}
+  .lede{font-size:1.12rem;color:var(--ink-soft);}
+  .small{font-size:.85rem;color:var(--ink-soft);}
+  .tiny{font-size:.76rem;color:var(--ink-faint);}
+
+  /* ---------- rhythm ---------- */
+  section{display:flex;flex-direction:column;gap:22px;padding:56px 0 0;}
+  .stack{display:flex;flex-direction:column;gap:14px;}
+  .stack-lg{display:flex;flex-direction:column;gap:26px;}
+
+  /* ---------- masthead ---------- */
+  header{
+    padding:64px 0 40px;border-bottom:2px solid var(--brass);
+    display:flex;flex-direction:column;gap:22px;
+  }
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:8px 28px;
+    font-family:ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace;
+    font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-faint);
+  }
+  .meta-row b{color:var(--ink-soft);font-weight:600;}
+
+  /* ---------- call cards ---------- */
+  .calls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;}
+  .call{
+    background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--brass);
+    padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);
+  }
+  .call .k{
+    font-family:ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace;
+    font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-faint);
+  }
+  .call .v{font-family:'Iowan Old Style',Palatino,Georgia,serif;font-size:1.42rem;line-height:1.15;font-weight:600;}
+  .call .n{font-size:.83rem;color:var(--ink-soft);line-height:1.45;}
+
+  /* ---------- tables ---------- */
+  .scroll{overflow-x:auto;border:1px solid var(--rule);background:var(--surface);box-shadow:var(--shadow);}
+  table{border-collapse:collapse;width:100%;font-size:.87rem;min-width:520px;}
+  caption{
+    text-align:left;padding:14px 16px 12px;font-size:.8rem;color:var(--ink-soft);
+    border-bottom:1px solid var(--rule-soft);
+  }
+  th,td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--rule-soft);}
+  thead th{
+    font-family:ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace;
+    font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);
+    font-weight:500;background:var(--surface-2);border-bottom:1px solid var(--rule);white-space:nowrap;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  .num{text-align:right;font-family:ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;}
+  .team{font-weight:600;white-space:nowrap;}
+  tr.lead td{background:var(--brass-wash);}
+  tr.lead .team{color:var(--brass);}
+
+  /* bar cell */
+  .bar{display:flex;align-items:center;gap:9px;min-width:150px;}
+  .track{flex:1;height:7px;background:var(--surface-2);border-radius:1px;overflow:hidden;}
+  .fill{display:block;height:100%;background:var(--brass);}
+  .fill.q{background:var(--ink-faint);}
+  .bar .pct{
+    font-family:ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace;
+    font-variant-numeric:tabular-nums;font-size:.8rem;width:3.6em;text-align:right;
+  }
+
+  /* ---------- QF cards ---------- */
+  .qfs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;}
+  .qf{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;display:flex;flex-direction:column;gap:10px;}
+  .qf .when{
+    font-family:ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace;
+    font-size:.68rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-faint);
+  }
+  .side{display:flex;align-items:center;gap:10px;}
+  .side .nm{flex:1;font-weight:600;font-size:.95rem;}
+  .side .p{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--ink-soft);}
+  .side.win .nm{color:var(--brass);}
+  .side.win .p{color:var(--brass);font-weight:600;}
+  .split{height:6px;background:var(--surface-2);border-radius:1px;overflow:hidden;display:flex;}
+  .split i{display:block;height:100%;}
+  .split i:first-child{background:var(--brass);}
+  .split i:last-child{background:var(--ink-faint);opacity:.45;}
+  .coinflip{
+    display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:.63rem;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--dire);
+    border:1px solid var(--dire);padding:1px 6px;border-radius:2px;
+  }
+
+  /* ---------- filled bracket ---------- */
+  .bk{overflow-x:auto;border:1px solid var(--rule);background:var(--surface);
+      padding:18px 16px 10px;box-shadow:var(--shadow);}
+  .bk svg{display:block;min-width:1130px;}
+  .bk-box{fill:var(--surface-2);stroke:var(--rule);stroke-width:1;}
+  .bk-box.bk-gf{stroke:var(--brass);stroke-width:1.6;}
+  .bk-pick{fill:var(--brass-wash);}
+  .bk-flag{fill:var(--brass);}
+  .bk-div{stroke:var(--rule);stroke-width:1;}
+  .bk-team{fill:var(--ink-soft);font:500 11.5px system-ui,sans-serif;}
+  .bk-team.bk-won{fill:var(--brass);font-weight:700;}
+  .bk-prob{fill:var(--brass);font:600 10px ui-monospace,Menlo,monospace;text-anchor:end;
+           font-variant-numeric:tabular-nums;}
+  .bk-tag{fill:var(--ink-faint);font:500 8.5px ui-monospace,Menlo,monospace;letter-spacing:.1em;}
+  .bk-round{fill:var(--brass);font:600 9.5px ui-monospace,Menlo,monospace;letter-spacing:.14em;}
+  .bk-win{stroke:var(--brass);stroke-width:1.5;fill:none;}
+  .bk-lose{stroke:var(--dire);stroke-width:1.1;fill:none;stroke-dasharray:4 3;opacity:.75;}
+
+  /* ---------- bracket svg ---------- */
+  .bracket-box{overflow-x:auto;border:1px solid var(--rule);background:var(--surface);padding:20px 18px;box-shadow:var(--shadow);}
+  .bracket-box svg{display:block;min-width:1000px;}
+  .bx-fill{fill:var(--surface-2);}
+  .bx-line{stroke:var(--rule);stroke-width:1;fill:none;}
+  .bx-win{stroke:var(--brass);stroke-width:1.6;fill:none;}
+  .bx-lose{stroke:var(--dire);stroke-width:1.2;fill:none;stroke-dasharray:4 3;opacity:.8;}
+  .bx-label{fill:var(--ink);font:600 11.5px system-ui,sans-serif;}
+  .bx-sub{fill:var(--ink-faint);font:500 9.5px ui-monospace,Menlo,monospace;letter-spacing:.07em;}
+  .bx-round{fill:var(--brass);font:500 9.5px ui-monospace,Menlo,monospace;letter-spacing:.13em;}
+
+  /* ---------- emblem chips ---------- */
+  .banner{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+  .slot{border:1px solid var(--rule);background:var(--surface);padding:0 0 12px;overflow:hidden;}
+  .slot h4{
+    padding:11px 14px;background:var(--surface-2);border-bottom:1px solid var(--rule);
+    font-family:ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--brass);font-weight:600;
+  }
+  .emblems{display:flex;flex-direction:column;gap:0;}
+  .em{display:flex;align-items:baseline;gap:10px;padding:7px 14px;border-bottom:1px solid var(--rule-soft);}
+  .em:last-child{border-bottom:none;}
+  .em .s{flex:1;font-size:.88rem;}
+  .em .m{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;font-size:.86rem;font-weight:600;color:var(--brass);}
+  .em .t{font-family:ui-monospace,Menlo,monospace;font-size:.66rem;color:var(--ink-faint);letter-spacing:.06em;}
+  .em.dead .s,.em.dead .m{color:var(--ink-faint);text-decoration:line-through;text-decoration-thickness:1px;}
+
+  /* ---------- callout ---------- */
+  .note{
+    border-left:3px solid var(--brass);background:var(--surface);
+    padding:16px 20px;display:flex;flex-direction:column;gap:9px;
+  }
+  .note.warn{border-left-color:var(--dire);}
+  .note h4{font-family:system-ui,sans-serif;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);font-weight:600;}
+  .note.warn h4{color:var(--dire);}
+
+  ul{margin:0;padding-left:1.15rem;display:flex;flex-direction:column;gap:8px;}
+  li::marker{color:var(--brass);}
+
+  footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--rule);}
+
+  @media (max-width:640px){
+    .wrap{padding:0 18px 72px;}
+    header{padding:40px 0 30px;}
+    section{padding:40px 0 0;}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .fill{transition:width .5s ease;}
+  }
+</style>
+
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">The International 2026 &nbsp;·&nbsp; Shanghai</p>
+  <h1>Shanghai Aegis&nbsp;Forecast</h1>
+  <p class="lede col">The group stage is done and the eight-team bracket is seeded. Everything below
+  is rebuilt from the 109 games that were just played, then simulated 100,000&nbsp;times — the bracket,
+  the fantasy slots, and the title.</p>
+  <div class="meta-row">
+    <span>Main event <b>Aug 20&ndash;23</b></span>
+    <span>Ratings through <b>Aug 17</b></span>
+    <span>Seed <b>42</b></span>
+    <span><b>100,000</b> brackets</span>
+  </div>
+</header>
+
+<section>
+  <p class="eyebrow">The call</p>
+  <div class="calls">
+    <div class="call">
+      <span class="k">Champion</span>
+      <span class="v">TEAM VISION</span>
+      <span class="n"><b class="mono">25.8%</b> to win it. Clear favourite under all three model
+      variants — but that still means they lose three times in four.</span>
+    </div>
+    <div class="call">
+      <span class="k">Fantasy — support &nbsp;·&nbsp; must change</span>
+      <span class="v">Team Yandex</span>
+      <span class="n">LGD Gaming was <strong>eliminated</strong>, so your current support slot scores
+      zero. Saksa + Maladych lead once game length is corrected for — TEAM VISION’s apparent lead
+      here was 51-minute games.</span>
+    </div>
+    <div class="call">
+      <span class="k">Fantasy — mid &amp; prefix</span>
+      <span class="v">gpk~ + Elemental</span>
+      <span class="n">One decision, not two: the prefix applies to all five players, so the mid pick
+      and the prefix have to be chosen together. Keeping Malr1ne + Golden instead costs
+      <b class="mono">0.5%</b> — inside the error.</span>
+    </div>
+    <div class="call">
+      <span class="k">Suffix &nbsp;·&nbsp; change this</span>
+      <span class="v">the Clutch</span>
+      <span class="n"><b>“the Patient” pays nothing.</b> Its trigger did not fire once in 109 games.
+      Swapping is free and worth <b class="mono">+4.1%</b>.</span>
+    </div>
+  </div>
+  <div class="note warn">
+    <h4>Change all five — none of it costs you anything</h4>
+    <p>Roll tokens are spent only on emblems. Team selection and titles are free to change right up
+    until the roster snapshot locks, so there is no reason to hold a weaker slot.</p>
+    <p><strong>Core: BetBoom Team → Team Spirit.</strong> The clearest slot on the board — Team
+    Spirit lead the field by 7 points.</p>
+    <p><strong>Mid: Malr1ne → gpk~</strong>, and <strong>prefix: Golden → Elemental</strong>. These
+    are one decision. Keeping Malr1ne and Golden scores <b class="mono">99.5%</b>, so this is a thin
+    edge, but a free one.</p>
+    <p><strong>Support: LGD Gaming → Team Yandex.</strong> Mandatory — LGD and Aurora Gaming were
+    both knocked out by a lower seed, and an eliminated team scores zero.</p>
+    <p><strong>Suffix: the Patient → the Clutch.</strong> Worth <b class="mono">+4.03%</b>; the
+    Patient is worth exactly nothing.</p>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Predictions · the bracket to submit</p>
+  <h2>Fourteen picks, and you should expect to miss most of them</h2>
+  <div class="col stack">
+    <p>The compendium scores a <strong>filled bracket</strong> — a winner for every one of the
+    fourteen main-event series — on a steeply escalating table (1 correct = 120 points, 7 = 3,360,
+    14 = 12,000). A bracket has to be self-consistent, so those fourteen picks are one joint choice,
+    not fourteen independent ones. There are exactly <b class="mono">16,384</b> legal brackets,
+    which is few enough to enumerate every single one rather than search.</p>
+    <p>Because the payoff is convex, maximising expected <em>hits</em> and expected <em>points</em>
+    are formally different problems. Both were optimised; on a paired comparison across the same
+    100,000 simulated tournaments they differ by <b class="mono">+5.4 ± 6.5</b> points — inside
+    Monte Carlo noise. So this is the hits-optimal bracket, which has the advantage of being exact
+    rather than sampled.</p>
+  </div>
+  <div class="bk">
+      <svg viewBox="0 0 1176 430" role="img" aria-label="The recommended TI 2026 bracket, all fourteen picks. Upper bracket: Team Spirit, TEAM VISION, Team Yandex and Team Falcons win round one; TEAM VISION beats Team Falcons in the upper final and wins the grand final over Team Falcons. Lower bracket: BetBoom Team and Nigma Galaxy win round one, BetBoom Team and Team Spirit win round two, BetBoom Team wins round three, and Team Falcons wins the lower final.">
+      <text class="bk-round" x="12" y="16">UB ROUND 1</text>
+      <text class="bk-round" x="206" y="16">UB ROUND 2</text>
+      <text class="bk-round" x="400" y="16">UB FINAL</text>
+      <text class="bk-round" x="982" y="16">GRAND FINAL · BO5</text>
+      <text class="bk-round" x="206" y="292">LB ROUND 1</text>
+      <text class="bk-round" x="400" y="292">LB ROUND 2</text>
+      <text class="bk-round" x="594" y="323">LB ROUND 3</text>
+      <text class="bk-round" x="788" y="323">LB FINAL</text>
+      <path class="bk-win" d="M170 52.0 H186 V83.0 H206"/>
+      <path class="bk-win" d="M170 114.0 H186 V83.0 H206"/>
+      <path class="bk-win" d="M170 176.0 H186 V207.0 H206"/>
+      <path class="bk-win" d="M170 238.0 H186 V207.0 H206"/>
+      <path class="bk-win" d="M364 83.0 H384 V145.0 H400"/>
+      <path class="bk-win" d="M364 207.0 H384 V145.0 H400"/>
+      <path class="bk-win" d="M558 145.0 H960 V241.0 H982"/>
+      <path class="bk-lose" d="M170 64.0 H176 V328.0 H206"/>
+      <path class="bk-lose" d="M170 126.0 H176 V328.0 H206"/>
+      <path class="bk-lose" d="M170 188.0 H198 V390.0 H206"/>
+      <path class="bk-lose" d="M170 250.0 H198 V390.0 H206"/>
+      <path class="bk-lose" d="M364 219.0 H372 V328.0 H400"/>
+      <path class="bk-lose" d="M364 95.0 H396 V390.0 H400"/>
+      <path class="bk-lose" d="M558 157.0 H572 V270 H764 V359.0 H788"/>
+      <path class="bk-win" d="M364 328.0 H400"/>
+      <path class="bk-win" d="M364 390.0 H400"/>
+      <path class="bk-win" d="M558 328.0 H578 V359.0 H594"/>
+      <path class="bk-win" d="M558 390.0 H578 V359.0 H594"/>
+      <path class="bk-win" d="M752 359.0 H788"/>
+      <path class="bk-win" d="M946 359.0 H966 V263.0 H982"/>
+      <text class="bk-tag" x="12" y="24">AUG 20 · A</text>
+      <rect class="bk-box" x="12" y="30" width="158" height="44" rx="2"/>
+      <text class="bk-team" x="23" y="45">1w Team</text>
+      <rect class="bk-pick" x="12" y="52" width="158" height="22"/>
+      <rect class="bk-flag" x="12" y="52" width="3" height="22"/>
+      <text class="bk-team bk-won" x="23" y="67">Team Spirit</text>
+      <text class="bk-prob" x="161" y="67">51.6%</text>
+      <line class="bk-div" x1="12" y1="52" x2="170" y2="52"/>
+      <text class="bk-tag" x="12" y="86">AUG 20 · B</text>
+      <rect class="bk-box" x="12" y="92" width="158" height="44" rx="2"/>
+      <rect class="bk-pick" x="12" y="92" width="158" height="22"/>
+      <rect class="bk-flag" x="12" y="92" width="3" height="22"/>
+      <text class="bk-team bk-won" x="23" y="107">TEAM VISION</text>
+      <text class="bk-prob" x="161" y="107">62.0%</text>
+      <text class="bk-team" x="23" y="129">BetBoom Team</text>
+      <line class="bk-div" x1="12" y1="114" x2="170" y2="114"/>
+      <text class="bk-tag" x="12" y="148">AUG 20 · C</text>
+      <rect class="bk-box" x="12" y="154" width="158" height="44" rx="2"/>
+      <text class="bk-team" x="23" y="169">Team Liquid</text>
+      <rect class="bk-pick" x="12" y="176" width="158" height="22"/>
+      <rect class="bk-flag" x="12" y="176" width="3" height="22"/>
+      <text class="bk-team bk-won" x="23" y="191">Team Yandex</text>
+      <text class="bk-prob" x="161" y="191">53.2%</text>
+      <line class="bk-div" x1="12" y1="176" x2="170" y2="176"/>
+      <text class="bk-tag" x="12" y="210">AUG 20 · D</text>
+      <rect class="bk-box" x="12" y="216" width="158" height="44" rx="2"/>
+      <text class="bk-team" x="23" y="231">Nigma Galaxy</text>
+      <rect class="bk-pick" x="12" y="238" width="158" height="22"/>
+      <rect class="bk-flag" x="12" y="238" width="3" height="22"/>
+      <text class="bk-team bk-won" x="23" y="253">Team Falcons</text>
+      <text class="bk-prob" x="161" y="253">61.2%</text>
+      <line class="bk-div" x1="12" y1="238" x2="170" y2="238"/>
+      <text class="bk-tag" x="206" y="55">AUG 21 · E</text>
+      <rect class="bk-box" x="206" y="61" width="158" height="44" rx="2"/>
+      <text class="bk-team" x="217" y="76">Team Spirit</text>
+      <rect class="bk-pick" x="206" y="83" width="158" height="22"/>
+      <rect class="bk-flag" x="206" y="83" width="3" height="22"/>
+      <text class="bk-team bk-won" x="217" y="98">TEAM VISION</text>
+      <text class="bk-prob" x="355" y="98">37.5%</text>
+      <line class="bk-div" x1="206" y1="83" x2="364" y2="83"/>
+      <text class="bk-tag" x="206" y="179">AUG 21 · F</text>
+      <rect class="bk-box" x="206" y="185" width="158" height="44" rx="2"/>
+      <text class="bk-team" x="217" y="200">Team Yandex</text>
+      <rect class="bk-pick" x="206" y="207" width="158" height="22"/>
+      <rect class="bk-flag" x="206" y="207" width="3" height="22"/>
+      <text class="bk-team bk-won" x="217" y="222">Team Falcons</text>
+      <text class="bk-prob" x="355" y="222">31.3%</text>
+      <line class="bk-div" x1="206" y1="207" x2="364" y2="207"/>
+      <text class="bk-tag" x="400" y="117">AUG 22 · G</text>
+      <rect class="bk-box" x="400" y="123" width="158" height="44" rx="2"/>
+      <rect class="bk-pick" x="400" y="123" width="158" height="22"/>
+      <rect class="bk-flag" x="400" y="123" width="3" height="22"/>
+      <text class="bk-team bk-won" x="411" y="138">TEAM VISION</text>
+      <text class="bk-prob" x="549" y="138">22.6%</text>
+      <text class="bk-team" x="411" y="160">Team Falcons</text>
+      <line class="bk-div" x1="400" y1="145" x2="558" y2="145"/>
+      <text class="bk-tag" x="206" y="300">AUG 21 · LB R1</text>
+      <rect class="bk-box" x="206" y="306" width="158" height="44" rx="2"/>
+      <text class="bk-team" x="217" y="321">1w Team</text>
+      <rect class="bk-pick" x="206" y="328" width="158" height="22"/>
+      <rect class="bk-flag" x="206" y="328" width="3" height="22"/>
+      <text class="bk-team bk-won" x="217" y="343">BetBoom Team</text>
+      <text class="bk-prob" x="355" y="343">31.6%</text>
+      <line class="bk-div" x1="206" y1="328" x2="364" y2="328"/>
+      <text class="bk-tag" x="206" y="362">AUG 21 · LB R1</text>
+      <rect class="bk-box" x="206" y="368" width="158" height="44" rx="2"/>
+      <text class="bk-team" x="217" y="383">Team Liquid</text>
+      <rect class="bk-pick" x="206" y="390" width="158" height="22"/>
+      <rect class="bk-flag" x="206" y="390" width="3" height="22"/>
+      <text class="bk-team bk-won" x="217" y="405">Nigma Galaxy</text>
+      <text class="bk-prob" x="355" y="405">27.8%</text>
+      <line class="bk-div" x1="206" y1="390" x2="364" y2="390"/>
+      <text class="bk-tag" x="400" y="300">AUG 22 · LB R2</text>
+      <rect class="bk-box" x="400" y="306" width="158" height="44" rx="2"/>
+      <text class="bk-team" x="411" y="321">Team Yandex</text>
+      <rect class="bk-pick" x="400" y="328" width="158" height="22"/>
+      <rect class="bk-flag" x="400" y="328" width="3" height="22"/>
+      <text class="bk-team bk-won" x="411" y="343">BetBoom Team</text>
+      <text class="bk-prob" x="549" y="343">16.2%</text>
+      <line class="bk-div" x1="400" y1="328" x2="558" y2="328"/>
+      <text class="bk-tag" x="400" y="362">AUG 22 · LB R2</text>
+      <rect class="bk-box" x="400" y="368" width="158" height="44" rx="2"/>
+      <rect class="bk-pick" x="400" y="368" width="158" height="22"/>
+      <rect class="bk-flag" x="400" y="368" width="3" height="22"/>
+      <text class="bk-team bk-won" x="411" y="383">Team Spirit</text>
+      <text class="bk-prob" x="549" y="383">14.0%</text>
+      <text class="bk-team" x="411" y="405">Nigma Galaxy</text>
+      <line class="bk-div" x1="400" y1="390" x2="558" y2="390"/>
+      <text class="bk-tag" x="594" y="331">AUG 22 · LB R3</text>
+      <rect class="bk-box" x="594" y="337" width="158" height="44" rx="2"/>
+      <rect class="bk-pick" x="594" y="337" width="158" height="22"/>
+      <rect class="bk-flag" x="594" y="337" width="3" height="22"/>
+      <text class="bk-team bk-won" x="605" y="352">BetBoom Team</text>
+      <text class="bk-prob" x="743" y="352">12.2%</text>
+      <text class="bk-team" x="605" y="374">Team Spirit</text>
+      <line class="bk-div" x1="594" y1="359" x2="752" y2="359"/>
+      <text class="bk-tag" x="788" y="331">AUG 23 · LB FINAL</text>
+      <rect class="bk-box" x="788" y="337" width="158" height="44" rx="2"/>
+      <rect class="bk-pick" x="788" y="337" width="158" height="22"/>
+      <rect class="bk-flag" x="788" y="337" width="3" height="22"/>
+      <text class="bk-team bk-won" x="799" y="352">Team Falcons</text>
+      <text class="bk-prob" x="937" y="352">15.0%</text>
+      <text class="bk-team" x="799" y="374">BetBoom Team</text>
+      <line class="bk-div" x1="788" y1="359" x2="946" y2="359"/>
+      <text class="bk-tag" x="982" y="224">AUG 23 · GRAND FINAL</text>
+      <rect class="bk-box bk-gf" x="982" y="230" width="180" height="44" rx="2"/>
+      <rect class="bk-pick" x="982" y="230" width="180" height="22"/>
+      <rect class="bk-flag" x="982" y="230" width="3" height="22"/>
+      <text class="bk-team bk-won" x="993" y="245">TEAM VISION</text>
+      <text class="bk-prob" x="1153" y="245">26.3%</text>
+      <text class="bk-team" x="993" y="267">Team Falcons</text>
+      <line class="bk-div" x1="982" y1="252" x2="1162" y2="252"/>
+      <path class="bk-win" d="M12 412 H40"/>
+      <text class="bk-tag" x="46" y="416">WINNER ADVANCES</text>
+      <path class="bk-lose" d="M196 412 H224"/>
+      <text class="bk-tag" x="230" y="416">LOSER DROPS TO THE LOWER BRACKET</text>
+      </svg>
+  </div>
+  <p class="small col">Highlighted row = your pick, with the probability that team wins <em>that
+  slot</em> — which already prices in the chance they never reach it. Dashed red is the drop into
+  the lower bracket; note it <strong>crosses</strong> at LB Round 2, so the loser of F meets the
+  A/B survivor and the loser of E meets the C/D survivor.</p>
+
+  <div class="note">
+    <h4>Head-to-head is in these numbers — at a deliberately small weight</h4>
+    <p>Matchups genuinely are non-transitive here. Over the 704 games these eight have played against
+    each other, <strong>TEAM VISION beat Falcons 20–12, Falcons beat Team Spirit 28–20, and Team
+    Spirit beat TEAM VISION 23–17</strong> — a rock-paper-scissors triangle that a single rating per
+    team cannot represent.</p>
+    <p>So a head-to-head term was tested on held-out data rather than assumed. It <em>helps</em>:
+    log-loss falls from 0.6772 to 0.6764 overall, and 0.6420 to 0.6397 on tier-1 series, where it
+    matters most. But the paired 95% interval is <b class="mono">[−0.0003, +0.0019]</b> — the gain is
+    not distinguishable from noise, and the fitted weight is correspondingly small (β = 0.10). It
+    moves the favourite in only 6.8% of series.</p>
+    <p>It changes exactly one pick here: <strong>LB R1 bottom flips from Team Liquid to Nigma
+    Galaxy</strong>, who are 2–0 against Liquid. The largest matchup shifts are BetBoom over Nigma
+    (+3.8 points, 4–0 record), 1w Team over Nigma (+3.0, 6–1), and Team Liquid down against Nigma
+    (−2.9).</p>
+  </div>
+
+  <div class="note">
+    <h4>Expect 4.6 of 14 — about 1,930 points</h4>
+    <p>P(0 correct) ≈ 3%. <strong>P(7 or better) = 22.5%.</strong> Eight near-peer teams over fourteen series is close to
+    noise past the first round — any tool promising a well-filled bracket is fitting it.</p>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Does the model deserve trust</p>
+  <h2>The group stage was a free out-of-sample test</h2>
+  <div class="col stack">
+    <p>The ratings used for the group-stage forecast were frozen on 4 August and published before a
+    game was played. The event then produced <strong>44 tier-1 Bo3 series between exactly these
+    sixteen teams</strong> — a far better test than any historical backtest, because it is the
+    population the model is actually used on.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <caption>Frozen 4 August model, scored against all 44 group-stage series</caption>
+      <thead><tr><th>Model</th><th class="num">Log-loss</th><th class="num">Brier</th><th class="num">Accuracy</th></tr></thead>
+      <tbody>
+        <tr class="lead"><td class="team">Glicko-2 <span class="tiny">headline</span></td><td class="num">0.5935</td><td class="num">0.2029</td><td class="num">70.5% <span class="tiny">31/44</span></td></tr>
+        <tr><td class="team">Elo</td><td class="num">0.5768</td><td class="num">0.1988</td><td class="num">68.2% <span class="tiny">30/44</span></td></tr>
+        <tr><td class="team" style="color:var(--ink-faint)">Coin flip</td><td class="num">0.6931</td><td class="num">0.2500</td><td class="num">50.0%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="col stack">
+    <p>The published “probability to advance” table went <strong>14 of 16</strong>. Its only misses
+    were Aurora Gaming (60% to advance, went out) and Nigma Galaxy (36%, went 4&ndash;1).</p>
+  </div>
+  <div class="note">
+    <h4>Reported against interest</h4>
+    <p>Elo <em>beat</em> Glicko-2 on these 44 series, reversing the backtest result that made Glicko-2
+    the headline model. On a sample of 44 that is not decisive, so the headline stays where it was
+    pre-committed — but the Elo numbers are shown beside it throughout rather than dropped.</p>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Round one &nbsp;·&nbsp; Aug 20</p>
+  <h2>All eight start in the upper bracket</h2>
+  <p class="col">Nobody carries a group-stage loss into the playoffs — the lower bracket is fed only
+  by upper-bracket losers. That makes the quarterfinal a genuine reset, and two of the four are
+  effectively coin flips.</p>
+  <div class="qfs">
+    <div class="qf">
+      <span class="when">QF1 &nbsp;·&nbsp; 10:00 CST &nbsp; <span class="coinflip">coin flip</span></span>
+      <div class="side win"><span class="nm">Team Spirit</span><span class="p">51%</span></div>
+      <div class="split"><i style="width:51%"></i><i style="width:49%"></i></div>
+      <div class="side"><span class="nm">1w Team</span><span class="p">49%</span></div>
+    </div>
+    <div class="qf">
+      <span class="when">QF2 &nbsp;·&nbsp; 13:00 CST</span>
+      <div class="side win"><span class="nm">TEAM VISION</span><span class="p">60%</span></div>
+      <div class="split"><i style="width:60%"></i><i style="width:40%"></i></div>
+      <div class="side"><span class="nm">BetBoom Team</span><span class="p">40%</span></div>
+    </div>
+    <div class="qf">
+      <span class="when">QF3 &nbsp;·&nbsp; 16:00 CST &nbsp; <span class="coinflip">coin flip</span></span>
+      <div class="side win"><span class="nm">Team Yandex</span><span class="p">52%</span></div>
+      <div class="split"><i style="width:52%"></i><i style="width:48%"></i></div>
+      <div class="side"><span class="nm">Team Liquid</span><span class="p">48%</span></div>
+    </div>
+    <div class="qf">
+      <span class="when">QF4 &nbsp;·&nbsp; 19:00 CST</span>
+      <div class="side win"><span class="nm">Team Falcons</span><span class="p">58%</span></div>
+      <div class="split"><i style="width:58%"></i><i style="width:42%"></i></div>
+      <div class="side"><span class="nm">Nigma Galaxy</span><span class="p">42%</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Structure</p>
+  <h2>Where a loss actually sends you</h2>
+  <p class="col">The 2026 page publishes the quarterfinal draw but left every lower-bracket slot
+  empty, so it never states who plays whom down there. The wiring was recovered by tracing all
+  fourteen matches of the 2025 main event, which used the identical bracket template — and the
+  in-client bracket has since confirmed it exactly. <strong>The lower quarterfinals cross</strong>:
+  the semifinal loser meets the round-one winner from the other half, which is what prevents an
+  immediate rematch.</p>
+  <p class="small col">A team knocked out in lower-bracket round one plays just <b class="mono">2</b>
+  matches; a team that loses its quarterfinal and then runs the whole lower bracket plays
+  <b class="mono">6</b>. The upper-bracket champion plays only <b class="mono">4</b>. That spread is
+  why “expected matches” looked like a fantasy variable — until the best-series rule turned out to
+  make it nearly worthless.</p>
+</section>
+
+<section>
+  <p class="eyebrow">Placement</p>
+  <h2>A near-peer field with wide intervals</h2>
+  <div class="scroll">
+    <table>
+      <caption>100,000 simulated brackets, Glicko-2 ratings calibrated on held-out folds. Every team’s 90% placement interval is 1st&ndash;7th.</caption>
+      <thead>
+        <tr><th>Team</th><th class="num">Rating</th><th>Champion</th><th class="num">Grand final</th><th class="num">Top 3</th><th class="num">7th&ndash;8th</th><th class="num">E[matches]</th></tr>
+      </thead>
+      <tbody>
+        <tr class="lead"><td class="team">TEAM VISION</td><td class="num">1879</td>
+          <td><span class="bar"><span class="track"><span class="fill" style="width:100%"></span></span><span class="pct">25.8%</span></span></td>
+          <td class="num">41.6%</td><td class="num">54.4%</td><td class="num">15.1%</td><td class="num">3.87</td></tr>
+        <tr><td class="team">Team Falcons</td><td class="num">1800</td>
+          <td><span class="bar"><span class="track"><span class="fill" style="width:54%"></span></span><span class="pct">14.0%</span></span></td>
+          <td class="num">28.4%</td><td class="num">42.2%</td><td class="num">21.1%</td><td class="num">3.60</td></tr>
+        <tr><td class="team">Team Yandex</td><td class="num">1804</td>
+          <td><span class="bar"><span class="track"><span class="fill" style="width:53%"></span></span><span class="pct">13.6%</span></span></td>
+          <td class="num">27.5%</td><td class="num">40.7%</td><td class="num">22.0%</td><td class="num">3.58</td></tr>
+        <tr><td class="team">Team Liquid</td><td class="num">1790</td>
+          <td><span class="bar"><span class="track"><span class="fill" style="width:46%"></span></span><span class="pct">11.8%</span></span></td>
+          <td class="num">24.8%</td><td class="num">37.7%</td><td class="num">23.9%</td><td class="num">3.52</td></tr>
+        <tr><td class="team">BetBoom Team</td><td class="num">1783</td>
+          <td><span class="bar"><span class="track"><span class="fill" style="width:40%"></span></span><span class="pct">10.4%</span></span></td>
+          <td class="num">21.4%</td><td class="num">33.1%</td><td class="num">28.7%</td><td class="num">3.41</td></tr>
+        <tr><td class="team">Team Spirit</td><td class="num">1768</td>
+          <td><span class="bar"><span class="track"><span class="fill" style="width:37%"></span></span><span class="pct">9.6%</span></span></td>
+          <td class="num">21.1%</td><td class="num">33.6%</td><td class="num">27.3%</td><td class="num">3.42</td></tr>
+        <tr><td class="team">1w Team</td><td class="num">1756</td>
+          <td><span class="bar"><span class="track"><span class="fill" style="width:34%"></span></span><span class="pct">8.7%</span></span></td>
+          <td class="num">19.5%</td><td class="num">31.4%</td><td class="num">28.9%</td><td class="num">3.37</td></tr>
+        <tr><td class="team">Nigma Galaxy</td><td class="num">1728</td>
+          <td><span class="bar"><span class="track"><span class="fill" style="width:24%"></span></span><span class="pct">6.1%</span></span></td>
+          <td class="num">15.7%</td><td class="num">27.1%</td><td class="num">32.9%</td><td class="num">3.24</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="col stack">
+    <h3>Where the model argues with the results</h3>
+    <p><strong>Nigma Galaxy went 4&ndash;1 and still rates last of the eight.</strong> Eighteen months
+    of history outweighs five series, and their run moved Glicko-2 by only +54 points. Refitting on
+    the last 90 days — where the group stage dominates every record — lifts them from 6.1% to just
+    6.9%. Their rating deviation of 41 is the widest in the field: that is the model admitting it is
+    unsure rather than hiding it. The mirror image is <strong>Team Yandex</strong>, rated third on a
+    3&ndash;3 record.</p>
+  </div>
+
+  <div class="scroll">
+    <table>
+      <caption>Sensitivity — championship probability under three readings. All agree on the favourite; they disagree on the margin.</caption>
+      <thead><tr><th>Team</th><th class="num">Headline · Glicko-2</th><th class="num">Elo</th><th class="num">Last 90 days</th></tr></thead>
+      <tbody>
+        <tr class="lead"><td class="team">TEAM VISION</td><td class="num">25.8%</td><td class="num">46.1%</td><td class="num">39.0%</td></tr>
+        <tr><td class="team">Team Falcons</td><td class="num">14.0%</td><td class="num">9.4%</td><td class="num">8.6%</td></tr>
+        <tr><td class="team">Team Yandex</td><td class="num">13.6%</td><td class="num">8.8%</td><td class="num">14.0%</td></tr>
+        <tr><td class="team">Team Liquid</td><td class="num">11.8%</td><td class="num">13.8%</td><td class="num">8.8%</td></tr>
+        <tr><td class="team">BetBoom Team</td><td class="num">10.4%</td><td class="num">6.0%</td><td class="num">8.2%</td></tr>
+        <tr><td class="team">Team Spirit</td><td class="num">9.6%</td><td class="num">5.8%</td><td class="num">6.8%</td></tr>
+        <tr><td class="team">1w Team</td><td class="num">8.7%</td><td class="num">6.9%</td><td class="num">7.6%</td></tr>
+        <tr><td class="team">Nigma Galaxy</td><td class="num">6.1%</td><td class="num">3.2%</td><td class="num">6.9%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small col">Elo’s 46% is the overconfidence the validation measured. The 90-day column is
+  <em>not</em> validated — that window is too thin to fit on — and exists only to bound how much the
+  answer depends on the 18-month window. Chaining the most likely winner at every step gives
+  <strong>TEAM VISION over Team Falcons</strong> in the grand final, but that exact path occurs in
+  only <b class="mono">9%</b> of simulations. The probabilities are the output; the path is
+  illustration.</p>
+</section>
+
+<section>
+  <p class="eyebrow">Fantasy</p>
+  <h2>Your banner is the scoring function</h2>
+  <p class="col">Only stats sitting on an emblem score at all. These multipliers were transcribed from
+  your banner and then re-derived from the tier and trait rules — all fifteen reproduce exactly, which
+  is what makes the rest of this trustworthy.</p>
+
+  <div class="banner">
+    <div class="slot">
+      <h4>Core &nbsp;·&nbsp; roles 1 + 3</h4>
+      <div class="emblems">
+        <div class="em"><span class="s">GPM</span><span class="t">V · friendly</span><span class="m">300%</span></div>
+        <div class="em"><span class="s">Stuns</span><span class="t">V · friendly</span><span class="m">300%</span></div>
+        <div class="em"><span class="s">Creep Score</span><span class="t">IV · friendly</span><span class="m">250%</span></div>
+        <div class="em"><span class="s">Madstone</span><span class="t">IV · unique</span><span class="m">200%</span></div>
+        <div class="em"><span class="s">Teamfight</span><span class="t">I · unique</span><span class="m">110%</span></div>
+      </div>
+    </div>
+    <div class="slot">
+      <h4>Mid &nbsp;·&nbsp; role 2</h4>
+      <div class="emblems">
+        <div class="em"><span class="s">Deaths</span><span class="t">V · benevolent</span><span class="m">270%</span></div>
+        <div class="em"><span class="s">Lotuses</span><span class="t">IV · benevolent</span><span class="m">240%</span></div>
+        <div class="em"><span class="s">Teamfight</span><span class="t">IV · benevolent</span><span class="m">220%</span></div>
+        <div class="em"><span class="s">Creep Score</span><span class="t">IV · friendly</span><span class="m">220%</span></div>
+        <div class="em"><span class="s">Stuns</span><span class="t">II · fractal</span><span class="m">130%</span></div>
+      </div>
+    </div>
+    <div class="slot">
+      <h4>Support &nbsp;·&nbsp; roles 4 + 5</h4>
+      <div class="emblems">
+        <div class="em"><span class="s">Smokes Used</span><span class="t">V · benevolent</span><span class="m">270%</span></div>
+        <div class="em"><span class="s">Lotuses</span><span class="t">V · benevolent</span><span class="m">270%</span></div>
+        <div class="em dead"><span class="s">Watchers Taken</span><span class="t">not measurable</span><span class="m">180%</span></div>
+        <div class="em"><span class="s">Stuns</span><span class="t">III · friendly</span><span class="m">170%</span></div>
+        <div class="em"><span class="s">Courier Kills</span><span class="t">I · benevolent</span><span class="m">150%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <h4>Deaths is a bounty, not a penalty</h4>
+    <p>The Deaths emblem scores <b class="mono">1950 &minus; 195 × deaths</b>. A death-free game is
+    worth 1950 at 100%, and it only turns negative past ten deaths. Your 270% mid emblem is therefore
+    a <strong>reward for a low-death midlaner</strong>, not something to avoid. It supplies 31% of the
+    mid slot’s measured points.</p>
+  </div>
+
+  <div class="col stack">
+    <h3>What each slot actually rewards</h3>
+    <ul>
+      <li><strong>Core</strong> — GPM (38%) and Creep Score (36%) carry the slot, but <em>Stuns</em>
+      has by far the widest spread between teams. The offlaner decides this pick.</li>
+      <li><strong>Mid</strong> — Teamfight, Deaths and Creep Score are 92% of it, and all three are
+      near-uniform across elite mids. Under this banner mids genuinely differ by only about 5%,
+      which is why the mid slot is the close call.</li>
+      <li><strong>Support</strong> — <em>Smokes</em> alone is 52% of the measured points. Watchers
+      would be another chunk, but cannot be measured at all.</li>
+    </ul>
+  </div>
+  <div class="note">
+    <h4>Independently confirmed after the fact</h4>
+    <p>The scoring numbers used here were first validated by reproducing your banner’s fifteen emblem
+    percentages from the tier and trait rules alone. A second, unrelated rules reference transcribed
+    from in-client screenshots was found afterwards and agrees on <strong>every one of the 18 base
+    stat values</strong>, all five tier bonuses, all five traits word for word, both title tables, the
+    “only banner stats score” rule, “top two games of a series”, and — independently — that tier and
+    trait bonuses compose <em>additively</em>. It also confirms that lotuses have no data source
+    anywhere and that madstones must be proxied from item uses, which is exactly what was done here.</p>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Fantasy · the picks</p>
+  <h2>Only your best series counts</h2>
+  <div class="col stack">
+    <p>The in-client glossary settles the rule that decides this whole section:</p>
+  </div>
+  <div class="note">
+    <h4>Quoted from the client</h4>
+    <p>“…We then <strong>average the score of all players for a role</strong> and use that to decide
+    the final score for a game. The <strong>top two scoring games within a series</strong> are used
+    to get the role’s final score for the match. <strong>If a role participates in more than one
+    series in a period, the best scoring series will be used.</strong>”</p>
+  </div>
+  <div class="col stack">
+    <p>That last sentence means a period’s score is <strong>not a running total</strong>. Playing
+    more matches is nearly worthless — it only gives you more chances at one good series. Per-series
+    rate is almost everything. Under a running-total reading TEAM VISION sweep all three slots on
+    volume; under the real rule they win only support.</p>
+    <p>The averaging is the other easy thing to get backwards: a duo is averaged <em>per game</em>,
+    and only then are the two best games chosen. Selecting each player’s own best games and
+    combining afterwards optimises the pair twice.</p>
+  </div>
+
+  <div class="scroll">
+    <table>
+      <caption>Projected period score, as a share of each slot’s leader. Shrunk toward the pool mean, corrected for game length, and corrected for the stronger field ahead.</caption>
+      <thead><tr><th class="num">#</th><th>Core</th><th>Mid</th><th>Support</th></tr></thead>
+      <tbody>
+        <tr class="lead"><td class="num">1</td><td class="team">Team Spirit 100%</td><td class="team">BetBoom Team 100%</td><td class="team">Team Yandex 100%</td></tr>
+        <tr><td class="num">2</td><td>BetBoom Team 92.7%</td><td><strong>Team Falcons 97.8%</strong></td><td>TEAM VISION 95.2%</td></tr>
+        <tr><td class="num">3</td><td>TEAM VISION 91.4%</td><td>1w Team 97.7%</td><td>Team Spirit 93.5%</td></tr>
+        <tr><td class="num">4</td><td>Team Liquid 88.7%</td><td>Team Yandex 96.7%</td><td>Team Liquid 89.6%</td></tr>
+        <tr><td class="num">5</td><td>Team Yandex 87.2%</td><td>Team Liquid 96.7%</td><td>Nigma Galaxy 87.2%</td></tr>
+        <tr><td class="num">6</td><td>Team Falcons 86.0%</td><td>Nigma Galaxy 96.4%</td><td>1w Team 85.1%</td></tr>
+        <tr><td class="num">7</td><td>1w Team 84.4%</td><td>TEAM VISION 94.3%</td><td>Team Falcons 84.4%</td></tr>
+        <tr><td class="num">8</td><td>Nigma Galaxy 82.8%</td><td>Team Spirit 93.7%</td><td>BetBoom Team 82.5%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="scroll">
+    <table>
+      <caption>The lineup to submit — the best of all 512 lineup × prefix combinations evaluated jointly.</caption>
+      <thead><tr><th>Slot</th><th>Pick</th><th>Players</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr class="lead"><td>Core</td><td class="team">Team Spirit</td><td>Yatoro + Collapse</td><td class="small"><strong>Change</strong> from BetBoom Team</td></tr>
+        <tr class="lead"><td>Mid</td><td class="team">BetBoom Team</td><td>gpk~</td><td class="small"><strong>Change</strong> from Malr1ne — thin, but free</td></tr>
+        <tr class="lead"><td>Support</td><td class="team">Team Yandex</td><td>Saksa + Maladych</td><td class="small"><strong>Must change</strong> — LGD eliminated</td></tr>
+        <tr class="lead"><td>Prefix</td><td class="team">Elemental</td><td>+8% aquatic / fiery / icy</td><td class="small"><strong>Change</strong> from Golden</td></tr>
+        <tr class="lead"><td>Suffix</td><td class="team">the Clutch</td><td>+16% in a decider</td><td class="small"><strong>Change</strong> from the Patient</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note warn">
+    <h4>Game length is the biggest driver — and it is mostly luck</h4>
+    <p>Almost every emblem on this banner accumulates with time. Pooled over the event, an extra
+    minute is worth <b class="mono">+153</b> points on the core banner, <b class="mono">+128</b> on
+    support and <b class="mono">+76</b> on mid — support scores <b class="mono">+24%</b> per ten
+    extra minutes. Only Deaths runs the other way (−0.36 correlation with length), which is why the
+    mid banner is the least length-sensitive of the three.</p>
+    <p>So “which teams played long games” looks like an enormous edge. It is almost entirely the
+    draw. Within-team game length varies with a standard deviation of <b class="mono">12.1
+    minutes</b>, while the true spread <em>between</em> teams is barely over a minute — a team’s
+    observed length edge is only <b class="mono">12%</b> signal. Length is also a property of both
+    teams in a game, so it never belonged to one of them.</p>
+    <p><strong>This changes the support pick.</strong> TEAM VISION’s supports averaged 51.0-minute
+    games and Team Yandex’s 41.3. That 9.7-minute gap is worth about 1,240 points per game — more
+    than the entire margin between them. Corrected, Team Yandex lead. The crossover sits at roughly
+    50% reliability; the measured value is 12%.</p>
+  </div>
+
+  <div class="note">
+    <h4>The mid slot is a three-way tie, and the prefix rides on it</h4>
+    <p>BetBoom, Team Falcons and 1w Team sit within <b class="mono">2.3%</b> of each other, well
+    inside the estimation error. <strong>The prefix applies to all five players, so the mid pick and
+    the prefix are one decision, not two.</strong> gpk~ pairs with Elemental (+2.23%); Malr1ne plays
+    yellow or brown heroes 34% of the time and pairs with Golden (+2.53%), which nearly cancels his
+    2.2% rate deficit. All 512 lineup × 8 prefix combinations were evaluated jointly: gpk~ +
+    Elemental wins by <b class="mono">0.5%</b>. That is not a real edge — it is smaller than the
+    uncertainty in the third-party hero-colour data it rests on — but switching is free, so take
+    it.</p>
+  </div>
+
+  <div class="col stack">
+    <h3>Three corrections stand behind these numbers</h3>
+    <ul>
+      <li><strong>Shrinkage.</strong> Ten to seventeen games per team-slot is thin. Each rate is
+      pulled toward the pool mean by a weight computed from the observed variance across all sixteen
+      teams, not chosen by hand. It lands near 0.4–0.6 — heavy, and correctly so: under this banner
+      mids genuinely differ by only about 5%.</li>
+      <li><strong>Series shape.</strong> Projections run through the real pipeline — how many series
+      the team plays, how long each goes, the two best games of each summed, then the best series
+      kept.</li>
+      <li><strong>Form correction.</strong> A won game is worth 12–18% more fantasy points than a
+      lost one. TEAM VISION and Nigma banked 80% win rates partly against teams now eliminated, while
+      the ratings expect 45–57% from here. Rates are re-mixed at the expected main-event win rate.</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <h4>The one thing that cannot be measured</h4>
+    <p><strong>Watchers Taken</strong> is 1.80× on your support banner — roughly 29% of that banner’s
+    weight — and OpenDota records no watcher event anywhere: not a column, not a parsed field, not a
+    match objective, not a buff. It is excluded rather than guessed. Adding third-party watcher
+    estimates as a check <em>does not change the pick</em>.</p>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Title</p>
+  <h2>Your suffix is currently worth nothing</h2>
+  <p class="col">Each suffix is priced by running it through the real scoring pipeline, not as
+  <b class="mono">bonus × P(condition)</b> — the pipeline is not neutral. <strong>The best-series
+  rule helps the Clutch rather than hurting it:</strong> a three-game series gives you three games to
+  take the best two from, so it outscores a sweep and is more likely to be the series that counts.
+  Deciders are 52.9% of matches but <b class="mono">61%</b> of counted series.</p>
+  <div class="scroll">
+    <table>
+      <caption>Expected uplift, priced by running each suffix through the real scoring pipeline rather than as bonus × P(condition) — that pipeline is not neutral in either direction.</caption>
+      <thead><tr><th>Suffix</th><th class="num">Bonus</th><th>Expected uplift</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr class="lead"><td class="team">the Clutch</td><td class="num">+16%</td>
+          <td><span class="bar"><span class="track"><span class="fill" style="width:100%"></span></span><span class="pct">+4.03%</span></span></td>
+          <td class="small">and the counted series is a decider 61% of the time</td></tr>
+        <tr><td class="team">the Lucky</td><td class="num">+21%</td>
+          <td><span class="bar"><span class="track"><span class="fill" style="width:73%"></span></span><span class="pct">+2.93%</span></span></td>
+          <td class="small">last digit of a duration is 1-in-10 by construction</td></tr>
+        <tr><td class="team">the Underdog</td><td class="num">+6%</td>
+          <td><span class="bar"><span class="track"><span class="fill" style="width:37%"></span></span><span class="pct">+1.50%</span></span></td>
+          <td class="small">pays on lost games — the ones the pipeline discards twice</td></tr>
+        <tr><td class="team">the Tormented</td><td class="num">+23%</td>
+          <td><span class="bar"><span class="track"><span class="fill q" style="width:1%"></span></span><span class="pct">+0.04%</span></span></td>
+          <td class="small">2 Tormentor deaths in 1,090 player-games</td></tr>
+        <tr><td class="team">the Cruel</td><td class="num">+13%</td>
+          <td><span class="bar"><span class="track"><span class="fill q" style="width:1%"></span></span><span class="pct">+0.04%</span></span></td>
+          <td class="small">3 fountain deaths in 1,090 player-games</td></tr>
+        <tr><td class="team">the Decisive</td><td class="num">+24%</td>
+          <td><span class="bar"><span class="track"></span><span class="pct">0.00%</span></span></td>
+          <td class="small">2 of 109 games ended under 25 minutes</td></tr>
+        <tr><td class="team">the Flayed Twins Acolyte</td><td class="num">+9%</td>
+          <td><span class="bar"><span class="track"></span><span class="pct">0.00%</span></span></td>
+          <td class="small">0 of 109 games</td></tr>
+        <tr><td class="team" style="color:var(--dire)">the Patient <span class="tiny">— yours</span></td><td class="num">+23%</td>
+          <td><span class="bar"><span class="track"></span><span class="pct">0.00%</span></span></td>
+          <td class="small"><strong>0 of 109 games.</strong> Median first blood: 1:36</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small col">“the Patient” pays only when first blood does not happen before 10:00. That did
+  not occur once in the entire group stage — median first blood was <b class="mono">1 minute 36
+  seconds</b>. Switching to <strong>the Clutch</strong> costs nothing and is worth <b class="mono">+4.03%</b>.</p>
+
+  <h3 class="col">Prefix — swap, but it is close</h3>
+  <div class="scroll">
+    <table>
+      <caption>Weighted by each slot’s share of projected points, with a duo’s two scores averaged rather than summed — the rules reference is explicit on that, and it changes how core and support weigh against mid.</caption>
+      <thead><tr><th>Prefix</th><th class="num">Bonus</th><th>Condition</th><th class="num">Expected uplift</th></tr></thead>
+      <tbody>
+        <tr class="lead"><td class="team">Elemental</td><td class="num">+8%</td><td class="small">aquatic, fiery or icy hero</td><td class="num">+2.23%</td></tr>
+        <tr><td class="team">Crimson</td><td class="num">+6%</td><td class="small">red hero</td><td class="num">+1.96%</td></tr>
+        <tr><td class="team">Otherworldly</td><td class="num">+7%</td><td class="small">undead, demon or spirit hero</td><td class="num">+1.87%</td></tr>
+        <tr><td class="team">Cerulean</td><td class="num">+11%</td><td class="small">blue hero</td><td class="num">+1.78%</td></tr>
+        <tr><td class="team">Golden <span class="tiny">— your current</span></td><td class="num">+8%</td><td class="small">yellow or brown hero</td><td class="num">+1.60%</td></tr>
+        <tr><td class="team">Heroic</td><td class="num">+9%</td><td class="small">caped or masked hero</td><td class="num">+1.49%</td></tr>
+        <tr><td class="team">Royal</td><td class="num">+10%</td><td class="small">purple hero</td><td class="num">+1.47%</td></tr>
+        <tr><td class="team">Emerald</td><td class="num">+6%</td><td class="small">green hero</td><td class="num">+0.93%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small col">Values are for the recommended lineup; the ranking moves with the mid pick. <strong>Caveat:</strong> Valve’s hero-colour tags live in the client’s
+  <span class="mono">npc_heroes.txt</span> “Adjectives” blocks and are exposed by no public API, so
+  this leans on third-party per-player frequencies — the weakest input in the report, and now a
+  load-bearing one, since it is what decides the mid slot. Elemental’s margin over Crimson is 0.27 points — thin. The useful part is that the answer is “change nothing”.</p>
+</section>
+
+<section>
+  <p class="eyebrow">Honest limits</p>
+  <h2>What would change these answers</h2>
+  <div class="col">
+    <ul>
+      <li><strong>The mid slot is a three-way tie</strong> within 2.3%, broken by third-party
+      hero-colour data via the prefix rather than by anything measured here.</li>
+      <li><strong>The length correction is a judgement call.</strong> At 12% reliability Team Yandex
+      lead the support slot; above about 50% TEAM VISION do. 12% is what the event data measures, but
+      it rests on 10–17 games per team.</li>
+      <li><strong>Watchers Taken is unmeasurable</strong> and is ~29% of the support banner. Handled
+      as a sensitivity, never imputed. The largest <em>measurement</em> gap in the fantasy analysis.</li>
+      <li><strong>Small samples at the top.</strong> TEAM VISION and Nigma Galaxy played only 10 games
+      each, having gone 4&ndash;0 and 4&ndash;1. Their rates are the least reliable in the field —
+      which is exactly what the shrinkage and the bootstrap confidence numbers exist for.</li>
+      <li><strong>Hero-colour frequencies are third-party.</strong> Cross-checked against this
+      pipeline’s own measurements on the four support stats that <em>are</em> measurable, that source
+      shows a rank correlation of only +0.20 to +0.65 — the two samples disagree about which duo is
+      best. Its watcher and colour numbers inherit that uncertainty.</li>
+      <li><strong>Elo beat Glicko-2</strong> on the 44 out-of-sample series, contradicting the
+      backtest the model choice rests on. Unresolved at n=44.</li>
+      <li><strong>Period boundaries are unknown.</strong> “Best series per period” is confirmed; how
+      many periods the main event is divided into is not. If it is more than one, volume matters more
+      than modelled here and the core slot shifts back toward the deeper-running teams.</li>
+      <li><strong>Lotuses are a proxy</strong>, counted from item uses; no pickup event is exposed.</li>
+      <li><strong>A Bo5 grand final is assumed</strong> to score two best games like any other match.
+      Not independently verified.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p class="tiny">Format, bracket and seeding from Liquipedia (CC-BY-SA 3.0). Match and player data
+  from OpenDota — league 19719, 109 games, all fully parsed. Fantasy emblem rules and reference tables
+  from the community TI 2026 fantasy optimizer, with provenance and known limitations recorded
+  alongside the data. Ratings pinned to 2026-08-17; simulations seeded at 42 and reproducible.</p>
+</footer>
+
+</div>

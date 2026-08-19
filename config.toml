@@ -1,0 +1,328 @@
+# TI 2026 group-stage model — all tunables live here.
+# No magic numbers in model code (hard rule 6).
+
+[data]
+# Pinned so the explorer query text — and therefore the response cache key — is stable.
+# `now()` in SQL would silently re-fetch a different dataset every day and break the
+# "clean rerun reproduces identical numbers" requirement.
+as_of_date         = "2026-08-17"
+lookback_months    = 18
+series_gap_hours   = 4
+min_games_per_team = 20        # below this, team is flagged low-confidence
+exclude_tiers      = []
+max_cluster_size   = 5         # clusters larger than this are flagged 'ambiguous' and excluded
+
+[identity]
+# Team-ID churn is pervasive here, not exceptional (TI2026_MODEL.md §13): almost every
+# TI 2026 roster has competed under 2-4 different OpenDota team_ids inside the window,
+# and orgs in the grind leagues re-register constantly. Rating raw team_ids would split
+# each team's history across several near-empty entities.
+#
+# Two team_ids are the same competitive entity when their 5-man cores share this many
+# players. Calibrated on the data: at 3 the union-find chains through the amateur scene
+# into a 157-team blob; at 5 it fails to merge genuine rebrands (Tundra -> 1w Team) and
+# throws away 585 games of history. At 4 the largest cluster is 14 — all verified as one
+# stack playing under several names — and no two TI 2026 teams are ever merged.
+merge_min_shared_players = 4
+roster_core_size         = 5
+
+[opendota]
+base_url          = "https://api.opendota.com/api"
+user_agent        = "TI2026-ResearchModel/0.1 (+contact: arafatcoc01@gmail.com)"
+requests_per_min  = 60
+explorer_timeout_s = 300
+
+[liquipedia]
+base_url   = "https://liquipedia.net/dota2/api.php"
+user_agent = "TI2026-ResearchModel/0.1 (+contact: arafatcoc01@gmail.com)"
+# Liquipedia ToU: >=2s between action=parse calls, cache responses, CC-BY-SA attribution.
+min_seconds_between_requests = 2.0
+
+[elo]
+initial_rating      = 1500
+k_factor            = 32
+decay_start_days    = 45
+decay_rate_per_week = 0.02
+roster_shock_alpha  = 0.6
+
+[elo.tier_weight]
+# Keyed on Liquipedia's `liquipediatier` + `liquipediatiertype`, NOT OpenDota's `leagues.tier`.
+# OpenDota's field is unusable here: the same competition is `professional` in its 2024-25
+# season and `excluded` in its 2025-26 season, and DreamLeague shares a bucket with amateur
+# grind leagues. See docs/PHASE0.md.
+#
+# Qualifiers are split out from their parent tier deliberately. A tier-1 *qualifier* is a
+# weak regional field; treating it as a tier-1 event is precisely the qualifier-inflation
+# failure mode in TI2026_MODEL.md §13. 55 of the 81 "tier 1" leagues in this window are
+# qualifiers.
+tier1           = 1.0
+tier1_qualifier = 0.6
+tier2           = 0.8
+tier2_qualifier = 0.5
+tier3           = 0.5
+tier3_qualifier = 0.35
+tier4           = 0.3
+tier4_qualifier = 0.25
+showmatch       = 0.1     # exhibition games; results carry little information
+unknown         = 0.6     # fitted on holdout — 65% of games land here, so it matters
+
+[elo.lan_weight]
+lan     = 1.15
+online  = 1.0
+unknown = 1.0
+
+[glicko2]
+tau                = 0.5
+rating_period_days = 7
+initial_rd         = 350
+initial_vol        = 0.06
+
+[swiss]
+# CONFIRMED against Liquipedia in Phase 0 — see docs/PHASE0.md for evidence and provenance.
+# Cross-checked against the completed The_International/2025/Group_Stage page: identical
+# per-round match counts (8,8,8,8,7) and identical score-group headers in rounds 2-5. The
+# TI 2026 page leaves the round-1 header blank (it is still under construction), which is
+# the one round where the header carries no information since every team is 0-0.
+format_confirmed        = true
+format_source           = "https://liquipedia.net/dota2/The_International/2026 + /Group_Stage (rev. fetched 2026-08-04)"
+format_confirmed_date   = "2026-08-04"
+
+n_teams          = 16
+n_rounds         = 5
+bo_format        = 3            # every group-stage match is Bo3
+pairing_rule     = "score_group_no_rematch"
+
+# Post-Swiss disposition, by standings position after 5 rounds.
+# With strict within-score-group pairing the final record distribution is forced to
+# 4-0:1, 4-1:2, 3-2:5, 2-3:5, 1-4:2, 0-4:1 — so these cuts land exactly on record
+# boundaries and require NO tiebreakers to resolve.
+direct_advance_slots = 3        # places 1-3  -> playoffs directly (the 4-0 team + two 4-1 teams)
+elim_round_slots     = 10       # places 4-13 -> elimination round (five 3-2, five 2-3)
+eliminated_slots     = 3        # places 14-16 -> out (two 1-4, one 0-4)
+
+# Elimination round: single Bo3 round, 3-2 seeds vs 2-3 seeds, 5 winners reach playoffs.
+elim_round_matches   = 5
+elim_round_bo        = 3
+elim_round_advance   = 5
+
+# A score group with an odd number of teams leaves one team unpaired. Confirmed behaviour:
+# that team plays NO match that round (it is not awarded a win). In round 5 this is the
+# 4-0 team and the 0-4 team.
+bye_counts_as_win = false
+
+[main_event]
+# CONFIRMED against Liquipedia after the group stage finished — see docs/MAIN_EVENT.md.
+# Bracket template `Bracket/8U4L2DSL1D`: all eight qualifiers start in the UPPER bracket,
+# the lower bracket is fed only by upper-bracket losers, and the fourteen match slots are
+# exactly the ones the page declares (UBQF x4, UBSF x2, UBF, LBR1 x2, LBQF x2, LBSF, LBF,
+# GF). Grand Final is Bo5; every other match is Bo3.
+format_confirmed      = true
+format_source         = "https://liquipedia.net/dota2/The_International/2026/Main_Event (rev. fetched 2026-08-16)"
+format_confirmed_date = "2026-08-16"
+event_start           = "2026-08-20"
+
+# The lower-bracket wiring is NOT stated on the 2026 page (its LB slots are empty). It was
+# recovered by tracing all fourteen matches of the completed 2025 main event, which renders
+# the identical template: LB round 1 pairs L(QF1) vs L(QF2) and L(QF3) vs L(QF4), and the
+# LB quarterfinals are crossed. Encoded in src/sim/bracket.py, evidenced in docs/MAIN_EVENT.md.
+lb_wiring_source      = "https://liquipedia.net/dota2/The_International/2025/Main_Event (completed instance of Bracket/8U4L2DSL1D)"
+
+# Published upper-bracket quarterfinal draw, in seat order:
+#   seats 0-1 = UBQF1, 2-3 = UBQF2, 4-5 = UBQF3, 6-7 = UBQF4.
+# Names are Liquipedia names, resolved to team ids at run time — never hardcoded ids.
+seeding = ["1w Team", "Team Spirit",
+           "TEAM VISION", "BetBoom Team",
+           "Team Liquid", "Team Yandex",
+           "Nigma Galaxy", "Team Falcons"]
+
+[fantasy]
+# In-game fantasy league. Stats are averaged over recent pro games at these tiers only —
+# grind-league numbers would not reflect how these players perform at a TI-level event.
+stats_lookback_days = 200
+stat_tiers          = ["tier1", "tier2", "tier1_qualifier", "tier2_qualifier"]
+games_per_bo3       = 2.5   # a Bo3 averages 2 + 2p(1-p) games; 2.5 at even odds
+min_games_for_confidence = 40   # below this, rates are flagged as thin rather than trusted
+
+# War-banner multipliers, transcribed from the in-game UI.
+# Liquipedia uses abbreviated tags that never string-match OpenDota's `name`. Each entry
+# below was confirmed against the account's own OpenDota profile name, not assumed.
+[fantasy.aliases]
+ATF    = "AMMAR_THE_F"
+KJ     = "KingJungles"
+Malady = "Maladych"
+
+[fantasy.banners.core]
+madstones  = 1.30
+roshans    = 1.60
+towers     = 2.20
+
+[fantasy.banners.mid]
+gpm        = 3.00
+watchers   = 1.50   # not recorded by OpenDota — excluded from scoring, not imputed
+firstblood = 2.20
+
+[fantasy.banners.support]
+smokes     = 2.10
+couriers   = 1.40
+lotuses    = 1.80   # not recorded by OpenDota — excluded from scoring, not imputed
+
+
+# ---------------------------------------------------------------- main event fantasy
+[predictions]
+# Compendium Predictions scoring, transcribed from the in-client HOW TO PLAY dialog.
+# You fill a bracket — a winner for each of the 14 main-event series — and are paid on how
+# many are correct. The table is steeply convex up to 13, which is why maximising expected
+# *points* is not the same problem as maximising expected *hits*.
+bracket_lock = "2026-08-20T02:00:00Z"
+
+[predictions.bracket_points]
+1 = 120
+2 = 360
+3 = 720
+4 = 1200
+5 = 1800
+6 = 2520
+7 = 3360
+8 = 4320
+9 = 5400
+10 = 6600
+11 = 7920
+12 = 9360
+13 = 10920
+14 = 12000
+
+[main_event_fantasy]
+# Points awarded per unit of each stat. Community-documented ruleset, but NOT taken on
+# trust: the emblem arithmetic it implies (tier bonuses I/II/III/IV/V = +10/30/60/100/150,
+# and the five trait rules) reproduces all fifteen emblem percentages on the actual
+# in-game banner exactly, and the per-slot emblem colours it declares match the banner
+# slot for slot. See docs/MAIN_EVENT.md for that check.
+#
+# `deaths` is the odd one: it scores 1950 - 195 x deaths, so it is a *declining positive*,
+# not a penalty. A death-free game is worth 1950 at 100%; ten deaths zero it out; beyond
+# that it goes negative. That makes the mid emblem a low-death bounty, not a liability.
+[main_event_fantasy.points]
+kills      = 107
+deaths_base = 1950
+deaths_per = 195      # score = deaths_base - deaths_per * deaths
+creeps     = 3        # creep score = last hits + denies
+gpm        = 2
+madstones  = 13
+towers     = 352
+wards      = 117
+stacks     = 234
+runes      = 141
+watchers   = 147
+lotuses    = 176
+smokes     = 293
+teamfight  = 2124     # multiplied by the participation fraction
+stuns      = 10       # per second of stun inflicted
+firstblood = 1934
+tormentor  = 879
+roshan     = 1172
+courier    = 703
+
+# The user's actual main-event war banner, transcribed from the in-game UI and verified
+# emblem by emblem against the tier/trait rules above.
+[main_event_fantasy.banner.core]
+creeps    = 2.50      # Tier IV + Friendly
+teamfight = 1.10      # Tier I  + Unique (inert: two Unique emblems on the banner)
+madstones = 2.00      # Tier IV + Unique (inert)
+stuns     = 3.00      # Tier V  + Friendly
+gpm       = 3.00      # Tier V  + Friendly
+
+[main_event_fantasy.banner.mid]
+deaths    = 2.70      # Tier V  + adjacent Benevolent
+lotuses   = 2.40      # Tier IV + two adjacent Benevolent
+teamfight = 2.20      # Tier IV + adjacent Benevolent
+creeps    = 2.20      # Tier IV + adjacent Benevolent
+stuns     = 1.30      # Tier II + Fractal (inert: tiers are not all distinct)
+
+[main_event_fantasy.banner.support]
+smokes    = 2.70      # Tier V   + adjacent Benevolent
+courier   = 1.50      # Tier I   + two adjacent Benevolent
+lotuses   = 2.70      # Tier V   + adjacent Benevolent
+stuns     = 1.70      # Tier III + adjacent Benevolent, less the Vampiric neighbour
+watchers  = 1.80      # Tier II  + Vampiric — NOT MEASURABLE, see [.scoring].unmeasurable
+
+[main_event_fantasy.scoring]
+# OpenDota records no watcher event in any column, parsed field, match objective or
+# permanent buff — checked directly against a full parsed TI 2026 match, not assumed. So
+# `watchers` cannot be measured and is never imputed: it is dropped from the measured
+# score and handled explicitly as a sensitivity instead.
+unmeasurable = ["watchers"]
+
+# --- How a period's score is assembled. This is the single highest-leverage rule here:
+# it decides whether playing more matches is worth anything at all, and it moves whole
+# slots (see the `period_rule` sensitivity in output/main_event_fantasy.json).
+#
+#   1. Each player is scored individually in every game.
+#   2. The role's players are AVERAGED into one role score per game.
+#   3. Within a series, the role's TWO BEST GAMES are SUMMED  -> that series' score.
+#   4. Across the period, only the BEST SERIES counts.
+#
+# Step 4 is the contested one. Confirmed by two independent sources that do not cite each
+# other: the community rules transcription (saalocin/dotaTI2026 §2.4, from in-client
+# screenshots) and a player account of the in-client behaviour ("the series that has the
+# best 2 matches will be selected... no 2 games from 2 different series can be selected").
+# Both also agree the two games are summed, not averaged.
+#
+# Step 2 (average, not sum) does not change any within-slot ranking — every core and
+# support candidate is a duo — but it does change how the slots weigh against each other,
+# which the title choice depends on.
+period_rule        = "best_series"     # "best_series" | "sum_over_matches"
+players_combine    = "average"         # "average" | "sum"
+games_per_series   = 2                 # the two best games, summed
+period_rule_source = "in-client GLOSSARY, Scoring section (screenshot); corroborated by saalocin/dotaTI2026 TI2026_Rules.md 2.4 and by a player account of client behaviour"
+
+# --- Game-length correction.
+# Most emblems on this banner accumulate with time (creep score, madstones, smokes, lotuses,
+# stuns), so a longer game simply scores more: pooled across the event, +153 pts/min on the
+# core banner, +128 on support, +76 on mid. Deaths runs the other way (-0.36 correlation),
+# which is why the mid banner is the least length-sensitive of the three.
+#
+# That makes "which teams played long games" look like a huge edge — and it is almost
+# entirely the draw. Measured on the 109 event games: within-team duration variance is
+# 146 min^2 (sd 12.1 min) against a between-team spread of only 12.2, of which 10.7 is the
+# noise expected in a 10-17 game mean. True between-team variance is 1.4, so the
+# reliability of a team's observed length edge is w = 0.12.
+#
+# So a team's game scores are corrected to a common reference length, keeping only that
+# reliable share of its own length edge. Set `length_reliability = 1.0` to disable.
+length_adjust      = true
+length_reliability = 0.12
+length_reliability_source = "variance components over the 109 TI 2026 games; see docs/MAIN_EVENT.md"
+# A match scores the sum of the player's two highest-scoring games in that series, so the
+# currency is matches played, not games — but a decider still helps slightly, because it
+# gives three games to take the best two from.
+games_counted_per_match = 2
+# Empirical-Bayes shrinkage toward the role mean. Group-stage samples run 10-17 games per
+# player, which is enough to rank on but not enough to take at face value; the weight is
+# computed from the between-player and within-player variance actually observed, not set
+# by hand.
+shrink = true
+
+[simulation]
+n_simulations = 100000
+random_seed   = 42
+
+[validation]
+walk_forward_step_days = 30
+holdout_months         = 12
+reliability_bins       = 10
+min_series_per_fold    = 20
+
+[tuning]
+# Grid searched by minimising log-loss on the walk-forward holdout (never on training window).
+# Grids widened after a first pass put two optima on a boundary (w_unknown at the low end,
+# decay at the high end), which means the grid, not the data, was choosing the value.
+k_factor_grid            = [16, 24, 32, 40, 48, 64]
+decay_rate_per_week_grid = [0.0, 0.02, 0.04, 0.08, 0.12, 0.20]
+roster_shock_alpha_grid  = [0.0, 0.3, 0.6]
+# 65% of games sit in leagues Liquipedia does not cover. Rather than assume those are
+# low-tier (that would be imputation), the weight is fitted and the holdout decides.
+tier_weight_unknown_grid = [0.0, 0.05, 0.1, 0.2, 0.4, 0.7, 1.0]
+
+[sensitivity]
+k_multipliers   = [0.5, 1.0, 1.5]
+alt_pairing_rule = "score_group_seeded"

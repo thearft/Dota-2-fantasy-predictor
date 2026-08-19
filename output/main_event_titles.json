@@ -1,0 +1,452 @@
+{
+  "lineup": {
+    "core": {
+      "team": "Team Spirit",
+      "players": "Yatoro + Collapse",
+      "projected": 26927.891643965853,
+      "share": 0.42172708927051544
+    },
+    "mid": {
+      "team": "BetBoom Team",
+      "players": "gpk~",
+      "projected": 23289.187442804905,
+      "share": 0.364740075516846
+    },
+    "support": {
+      "team": "Team Yandex",
+      "players": "Saksa + Maladych",
+      "projected": 13634.383930567088,
+      "share": 0.21353283521263858
+    }
+  },
+  "prefix": [
+    {
+      "prefix": "elemental",
+      "bonus_pct": 8,
+      "condition": "aquatic, fiery or icy hero",
+      "ev": 0.02230091925761141
+    },
+    {
+      "prefix": "crimson",
+      "bonus_pct": 6,
+      "condition": "red hero",
+      "ev": 0.019572026665709997
+    },
+    {
+      "prefix": "otherworldly",
+      "bonus_pct": 7,
+      "condition": "undead, demon or spirit hero",
+      "ev": 0.018671486011699732
+    },
+    {
+      "prefix": "cerulean",
+      "bonus_pct": 11,
+      "condition": "blue hero",
+      "ev": 0.017844129169245975
+    },
+    {
+      "prefix": "golden",
+      "bonus_pct": 8,
+      "condition": "yellow or brown hero",
+      "ev": 0.01600919030644038
+    },
+    {
+      "prefix": "heroic",
+      "bonus_pct": 9,
+      "condition": "caped or masked hero",
+      "ev": 0.014862438216810549
+    },
+    {
+      "prefix": "royal",
+      "bonus_pct": 10,
+      "condition": "purple hero",
+      "ev": 0.014708125826414646
+    },
+    {
+      "prefix": "emerald",
+      "bonus_pct": 6,
+      "condition": "green hero",
+      "ev": 0.009286350260789042
+    }
+  ],
+  "suffix": [
+    {
+      "suffix": "the Clutch",
+      "bonus_pct": 16,
+      "condition": "the last possible game of a match",
+      "ev": 0.04030516820523644,
+      "basis": "priced through the full scoring pipeline"
+    },
+    {
+      "suffix": "the Lucky",
+      "bonus_pct": 21,
+      "condition": "the game duration ends in the digit 8",
+      "ev": 0.02932986306164853,
+      "basis": "priced through the full scoring pipeline"
+    },
+    {
+      "suffix": "the Underdog",
+      "bonus_pct": 6,
+      "condition": "that player's team loses the game",
+      "ev": 0.014988550000614831,
+      "basis": "priced through the full scoring pipeline"
+    },
+    {
+      "suffix": "the Tormented",
+      "bonus_pct": 23,
+      "condition": "any roster player dies to a Tormentor",
+      "ev": 0.0004220183486238532,
+      "basis": "measured p=0.183% over 109 games"
+    },
+    {
+      "suffix": "the Cruel",
+      "bonus_pct": 13,
+      "condition": "a player is killed at their own fountain",
+      "ev": 0.00035779816513761473,
+      "basis": "measured p=0.275% over 109 games"
+    },
+    {
+      "suffix": "the Flayed Twins Acolyte",
+      "bonus_pct": 9,
+      "condition": "first blood happens before the starting horn",
+      "ev": 0.0,
+      "basis": "measured p=0.000% over 109 games"
+    },
+    {
+      "suffix": "the Patient",
+      "bonus_pct": 23,
+      "condition": "first blood does not happen before 10:00",
+      "ev": 0.0,
+      "basis": "measured p=0.000% over 109 games"
+    },
+    {
+      "suffix": "the Decisive",
+      "bonus_pct": 24,
+      "condition": "the game ends before 25:00",
+      "ev": 0.0,
+      "basis": "priced through the full scoring pipeline"
+    }
+  ],
+  "suffix_measured_rates": {
+    "the Patient": 0.0,
+    "the Flayed Twins Acolyte": 0.0,
+    "the Tormented": 0.001834862385321101,
+    "the Cruel": 0.0027522935779816515
+  },
+  "sensitivity": {
+    "headline": {
+      "core": [
+        {
+          "team": "Team Spirit",
+          "projected": 26865.96756723856
+        },
+        {
+          "team": "BetBoom Team",
+          "projected": 25316.631922918794
+        },
+        {
+          "team": "TEAM VISION",
+          "projected": 24452.915567510765
+        },
+        {
+          "team": "Team Liquid",
+          "projected": 24236.12210129234
+        },
+        {
+          "team": "Team Yandex",
+          "projected": 23734.873662499933
+        },
+        {
+          "team": "Team Falcons",
+          "projected": 23418.3695899506
+        },
+        {
+          "team": "1w Team",
+          "projected": 23145.877121103003
+        },
+        {
+          "team": "Nigma Galaxy",
+          "projected": 22776.008661506716
+        }
+      ],
+      "mid": [
+        {
+          "team": "BetBoom Team",
+          "projected": 23586.09311245342
+        },
+        {
+          "team": "1w Team",
+          "projected": 23073.301658274082
+        },
+        {
+          "team": "Nigma Galaxy",
+          "projected": 22934.90431911567
+        },
+        {
+          "team": "Team Falcons",
+          "projected": 22817.082740054062
+        },
+        {
+          "team": "Team Liquid",
+          "projected": 22748.24725966603
+        },
+        {
+          "team": "Team Yandex",
+          "projected": 22408.64532671656
+        },
+        {
+          "team": "TEAM VISION",
+          "projected": 21978.883587670935
+        },
+        {
+          "team": "Team Spirit",
+          "projected": 21465.71251980526
+        }
+      ],
+      "support": [
+        {
+          "team": "Team Yandex",
+          "projected": 13722.747434326056
+        },
+        {
+          "team": "TEAM VISION",
+          "projected": 12945.295839730561
+        },
+        {
+          "team": "Team Spirit",
+          "projected": 12867.475987397504
+        },
+        {
+          "team": "Team Liquid",
+          "projected": 12315.52936773748
+        },
+        {
+          "team": "Nigma Galaxy",
+          "projected": 11883.709728656368
+        },
+        {
+          "team": "Team Falcons",
+          "projected": 11727.80847283083
+        },
+        {
+          "team": "1w Team",
+          "projected": 11719.867874151905
+        },
+        {
+          "team": "BetBoom Team",
+          "projected": 11471.842495528123
+        }
+      ]
+    },
+    "multiplicative_traits": {
+      "core": [
+        {
+          "team": "Team Spirit",
+          "projected": 32108.81070134883
+        },
+        {
+          "team": "BetBoom Team",
+          "projected": 30232.653296695695
+        },
+        {
+          "team": "TEAM VISION",
+          "projected": 29070.509504546022
+        },
+        {
+          "team": "Team Liquid",
+          "projected": 28899.91618649758
+        },
+        {
+          "team": "Team Yandex",
+          "projected": 28286.899610636232
+        },
+        {
+          "team": "Team Falcons",
+          "projected": 27901.635786474166
+        },
+        {
+          "team": "1w Team",
+          "projected": 27583.566451255756
+        },
+        {
+          "team": "Nigma Galaxy",
+          "projected": 27029.211876503618
+        }
+      ],
+      "mid": [
+        {
+          "team": "BetBoom Team",
+          "projected": 25800.06830417139
+        },
+        {
+          "team": "1w Team",
+          "projected": 25312.621058298268
+        },
+        {
+          "team": "Nigma Galaxy",
+          "projected": 25135.05936644373
+        },
+        {
+          "team": "Team Falcons",
+          "projected": 25031.963241999645
+        },
+        {
+          "team": "Team Liquid",
+          "projected": 24904.15580277691
+        },
+        {
+          "team": "Team Yandex",
+          "projected": 24555.94031206252
+        },
+        {
+          "team": "TEAM VISION",
+          "projected": 24079.810354564706
+        },
+        {
+          "team": "Team Spirit",
+          "projected": 23438.072047019767
+        }
+      ],
+      "support": [
+        {
+          "team": "Team Yandex",
+          "projected": 14813.05499078213
+        },
+        {
+          "team": "TEAM VISION",
+          "projected": 14158.680957201019
+        },
+        {
+          "team": "Team Spirit",
+          "projected": 13946.037250780439
+        },
+        {
+          "team": "Team Liquid",
+          "projected": 13406.950592950454
+        },
+        {
+          "team": "Nigma Galaxy",
+          "projected": 12966.583188522192
+        },
+        {
+          "team": "Team Falcons",
+          "projected": 12711.771771510375
+        },
+        {
+          "team": "1w Team",
+          "projected": 12684.713734736653
+        },
+        {
+          "team": "BetBoom Team",
+          "projected": 12425.806719738384
+        }
+      ]
+    },
+    "with_reference_watchers": {
+      "core": [
+        {
+          "team": "Team Spirit",
+          "projected": 26865.96756723856
+        },
+        {
+          "team": "BetBoom Team",
+          "projected": 25316.631922918794
+        },
+        {
+          "team": "TEAM VISION",
+          "projected": 24452.915567510765
+        },
+        {
+          "team": "Team Liquid",
+          "projected": 24236.12210129234
+        },
+        {
+          "team": "Team Yandex",
+          "projected": 23734.873662499933
+        },
+        {
+          "team": "Team Falcons",
+          "projected": 23418.3695899506
+        },
+        {
+          "team": "1w Team",
+          "projected": 23145.877121103003
+        },
+        {
+          "team": "Nigma Galaxy",
+          "projected": 22776.008661506716
+        }
+      ],
+      "mid": [
+        {
+          "team": "BetBoom Team",
+          "projected": 23586.09311245342
+        },
+        {
+          "team": "1w Team",
+          "projected": 23073.301658274082
+        },
+        {
+          "team": "Nigma Galaxy",
+          "projected": 22934.90431911567
+        },
+        {
+          "team": "Team Falcons",
+          "projected": 22817.082740054062
+        },
+        {
+          "team": "Team Liquid",
+          "projected": 22748.24725966603
+        },
+        {
+          "team": "Team Yandex",
+          "projected": 22408.64532671656
+        },
+        {
+          "team": "TEAM VISION",
+          "projected": 21978.883587670935
+        },
+        {
+          "team": "Team Spirit",
+          "projected": 21465.71251980526
+        }
+      ],
+      "support": [
+        {
+          "team": "Team Yandex",
+          "projected": 16937.286556883257
+        },
+        {
+          "team": "TEAM VISION",
+          "projected": 15557.904940533663
+        },
+        {
+          "team": "Team Spirit",
+          "projected": 15453.392198565289
+        },
+        {
+          "team": "Team Liquid",
+          "projected": 15204.598517131746
+        },
+        {
+          "team": "Nigma Galaxy",
+          "projected": 15051.325714506653
+        },
+        {
+          "team": "1w Team",
+          "projected": 14908.994276841117
+        },
+        {
+          "team": "Team Falcons",
+          "projected": 14675.322825071544
+        },
+        {
+          "team": "BetBoom Team",
+          "projected": 13878.274550745367
+        }
+      ]
+    }
+  },
+  "prefix_source": "https://github.com/Kadadji1/dota2-fantasy-optimizer-2026 (data/players.ts, data/titles.ts), fetched 2026-08-16",
+  "n_event_games": 109
+}

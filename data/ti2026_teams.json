@@ -1,0 +1,485 @@
+[
+  {
+    "liquipedia_name": "Aurora Gaming",
+    "team_id": 9467224,
+    "opendota_name": "Aurora Gaming",
+    "roster_overlap": 4,
+    "roster_size": 5,
+    "mapped_accounts": 5,
+    "players": [
+      "Nightfall",
+      "Mikoto",
+      "Ws",
+      "Mira",
+      "kaori"
+    ],
+    "matched_players": [
+      "Mira",
+      "Nightfall",
+      "Ws",
+      "kaori"
+    ],
+    "games_in_window": 528,
+    "last_month": "2026-08",
+    "runner_up": {
+      "team_id": 8597976,
+      "name": "Talon",
+      "overlap": 2
+    },
+    "flags": [],
+    "last_game": "2026-08-16"
+  },
+  {
+    "liquipedia_name": "BetBoom Team",
+    "team_id": 8255888,
+    "opendota_name": "BoomBoys",
+    "roster_overlap": 5,
+    "roster_size": 5,
+    "mapped_accounts": 5,
+    "players": [
+      "Kiritych~",
+      "gpk~",
+      "MieRo",
+      "Save-",
+      "Kataomi"
+    ],
+    "matched_players": [
+      "Kataomi",
+      "Kiritych~",
+      "MieRo",
+      "Save-",
+      "gpk~"
+    ],
+    "games_in_window": 528,
+    "last_month": "2026-08",
+    "runner_up": {
+      "team_id": 9845417,
+      "name": "GermanIvan+4",
+      "overlap": 1
+    },
+    "flags": [],
+    "last_game": "2026-08-16"
+  },
+  {
+    "liquipedia_name": "1w Team",
+    "team_id": 8291895,
+    "opendota_name": "Tundra Esports",
+    "roster_overlap": 5,
+    "roster_size": 5,
+    "mapped_accounts": 5,
+    "players": [
+      "Pure",
+      "bzm",
+      "33",
+      "Ari",
+      "Whitemon"
+    ],
+    "matched_players": [
+      "33",
+      "Ari",
+      "Pure",
+      "Whitemon",
+      "bzm"
+    ],
+    "games_in_window": 513,
+    "last_month": "2026-08",
+    "runner_up": null,
+    "flags": [],
+    "last_game": "2026-08-16"
+  },
+  {
+    "liquipedia_name": "Team Falcons",
+    "team_id": 9247354,
+    "opendota_name": "Team Falcons",
+    "roster_overlap": 4,
+    "roster_size": 5,
+    "mapped_accounts": 4,
+    "players": [
+      "skiter",
+      "Malr1ne",
+      "ATF",
+      "Cr1t-",
+      "Sneyking"
+    ],
+    "matched_players": [
+      "Cr1t-",
+      "Malr1ne",
+      "Sneyking",
+      "skiter"
+    ],
+    "games_in_window": 459,
+    "last_month": "2026-08",
+    "runner_up": null,
+    "flags": [
+      "unmapped_players=1"
+    ],
+    "last_game": "2026-08-16"
+  },
+  {
+    "liquipedia_name": "Team Liquid",
+    "team_id": 2163,
+    "opendota_name": "Team Liquid",
+    "roster_overlap": 5,
+    "roster_size": 5,
+    "mapped_accounts": 5,
+    "players": [
+      "m1CKe",
+      "Nisha",
+      "Ace",
+      "Boxi",
+      "tOfu"
+    ],
+    "matched_players": [
+      "Ace",
+      "Boxi",
+      "Nisha",
+      "m1CKe",
+      "tOfu"
+    ],
+    "games_in_window": 529,
+    "last_month": "2026-08",
+    "runner_up": {
+      "team_id": 8599101,
+      "name": "Gaimin Gladiators",
+      "overlap": 2
+    },
+    "flags": [],
+    "last_game": "2026-08-16"
+  },
+  {
+    "liquipedia_name": "Team Yandex",
+    "team_id": 9823272,
+    "opendota_name": "Team Yandex",
+    "roster_overlap": 4,
+    "roster_size": 5,
+    "mapped_accounts": 5,
+    "players": [
+      "watson",
+      "CHIRA_JUNIOR",
+      "DM",
+      "Saksa",
+      "Malady"
+    ],
+    "matched_players": [
+      "CHIRA_JUNIOR",
+      "Malady",
+      "Saksa",
+      "watson"
+    ],
+    "games_in_window": 312,
+    "last_month": "2026-08",
+    "runner_up": {
+      "team_id": 8599101,
+      "name": "Gaimin Gladiators",
+      "overlap": 2
+    },
+    "flags": [],
+    "last_game": "2026-08-16"
+  },
+  {
+    "liquipedia_name": "Xtreme Gaming",
+    "team_id": 8261500,
+    "opendota_name": "Xtreme Gaming",
+    "roster_overlap": 5,
+    "roster_size": 5,
+    "mapped_accounts": 5,
+    "players": [
+      "Ame",
+      "NothingToSay",
+      "Xxs",
+      "fy",
+      "xNova"
+    ],
+    "matched_players": [
+      "Ame",
+      "NothingToSay",
+      "Xxs",
+      "fy",
+      "xNova"
+    ],
+    "games_in_window": 439,
+    "last_month": "2026-08",
+    "runner_up": {
+      "team_id": 9640842,
+      "name": "Team Tidebound",
+      "overlap": 1
+    },
+    "flags": [],
+    "last_game": "2026-08-15"
+  },
+  {
+    "liquipedia_name": "Team Spirit",
+    "team_id": 7119388,
+    "opendota_name": "Team Spirit",
+    "roster_overlap": 4,
+    "roster_size": 5,
+    "mapped_accounts": 5,
+    "players": [
+      "Yatoro",
+      "Larl",
+      "Collapse",
+      "not me",
+      "rue"
+    ],
+    "matched_players": [
+      "Collapse",
+      "Larl",
+      "Yatoro",
+      "rue"
+    ],
+    "games_in_window": 434,
+    "last_month": "2026-08",
+    "runner_up": {
+      "team_id": 10088088,
+      "name": "stariy_bog Team",
+      "overlap": 1
+    },
+    "flags": [],
+    "last_game": "2026-08-16"
+  },
+  {
+    "liquipedia_name": "TEAM VISION",
+    "team_id": 9572001,
+    "opendota_name": "TEAM VISION",
+    "roster_overlap": 4,
+    "roster_size": 5,
+    "mapped_accounts": 5,
+    "players": [
+      "Satanic",
+      "No[o]ne-",
+      "Noticed",
+      "9Class",
+      "Dukalis"
+    ],
+    "matched_players": [
+      "9Class",
+      "Dukalis",
+      "No[o]ne-",
+      "Satanic"
+    ],
+    "games_in_window": 469,
+    "last_month": "2026-08",
+    "runner_up": {
+      "team_id": 9823272,
+      "name": "Team Yandex",
+      "overlap": 1
+    },
+    "flags": [],
+    "last_game": "2026-08-15"
+  },
+  {
+    "liquipedia_name": "Nigma Galaxy",
+    "team_id": 10136357,
+    "opendota_name": "Nigma Galaxy ",
+    "roster_overlap": 5,
+    "roster_size": 5,
+    "mapped_accounts": 5,
+    "players": [
+      "SumaiL",
+      "lorenof",
+      "Davai",
+      "OmaR",
+      "GH"
+    ],
+    "matched_players": [
+      "Davai",
+      "GH",
+      "OmaR",
+      "SumaiL",
+      "lorenof"
+    ],
+    "games_in_window": 68,
+    "last_month": "2026-08",
+    "runner_up": {
+      "team_id": 7554697,
+      "name": "Nigma Galaxy",
+      "overlap": 3
+    },
+    "flags": [],
+    "last_game": "2026-08-16"
+  },
+  {
+    "liquipedia_name": "HULIGANI",
+    "team_id": 10149530,
+    "opendota_name": "HULIGANI",
+    "roster_overlap": 5,
+    "roster_size": 5,
+    "mapped_accounts": 5,
+    "players": [
+      "ssnovv1",
+      "Mirage`",
+      "Corrupted",
+      "sayuw",
+      "RESPECT"
+    ],
+    "matched_players": [
+      "Corrupted",
+      "Mirage`",
+      "RESPECT",
+      "sayuw",
+      "ssnovv1"
+    ],
+    "games_in_window": 47,
+    "last_month": "2026-08",
+    "runner_up": {
+      "team_id": 10034026,
+      "name": "skebob",
+      "overlap": 2
+    },
+    "flags": [],
+    "last_game": "2026-08-15"
+  },
+  {
+    "liquipedia_name": "Team Resilience",
+    "team_id": 9699158,
+    "opendota_name": "tearlaments",
+    "roster_overlap": 4,
+    "roster_size": 5,
+    "mapped_accounts": 5,
+    "players": [
+      "YSR-04E",
+      "Echozz",
+      "niu",
+      "planet",
+      "zzq"
+    ],
+    "matched_players": [
+      "Echozz",
+      "YSR-04E",
+      "niu",
+      "zzq"
+    ],
+    "games_in_window": 140,
+    "last_month": "2026-08",
+    "runner_up": {
+      "team_id": 9579337,
+      "name": "YB.Tearlaments",
+      "overlap": 3
+    },
+    "flags": [],
+    "last_game": "2026-08-16"
+  },
+  {
+    "liquipedia_name": "Vici Gaming",
+    "team_id": 726228,
+    "opendota_name": "Vici Gaming",
+    "roster_overlap": 5,
+    "roster_size": 5,
+    "mapped_accounts": 5,
+    "players": [
+      "shiro",
+      "Xm",
+      "Bach",
+      "XinQ",
+      "y`"
+    ],
+    "matched_players": [
+      "Bach",
+      "XinQ",
+      "Xm",
+      "shiro",
+      "y`"
+    ],
+    "games_in_window": 198,
+    "last_month": "2026-08",
+    "runner_up": {
+      "team_id": 9640842,
+      "name": "Team Tidebound",
+      "overlap": 3
+    },
+    "flags": [],
+    "last_game": "2026-08-16"
+  },
+  {
+    "liquipedia_name": "OG",
+    "team_id": 2586976,
+    "opendota_name": "OG",
+    "roster_overlap": 4,
+    "roster_size": 5,
+    "mapped_accounts": 5,
+    "players": [
+      "Natsumi",
+      "Yopaj-",
+      "Raven",
+      "TIMS",
+      "skem"
+    ],
+    "matched_players": [
+      "Natsumi",
+      "TIMS",
+      "Yopaj-",
+      "skem"
+    ],
+    "games_in_window": 412,
+    "last_month": "2026-08",
+    "runner_up": {
+      "team_id": 39,
+      "name": "Shopify Rebellion",
+      "overlap": 2
+    },
+    "flags": [],
+    "last_game": "2026-08-15"
+  },
+  {
+    "liquipedia_name": "GamerLegion",
+    "team_id": 9964962,
+    "opendota_name": "GamerLegion",
+    "roster_overlap": 4,
+    "roster_size": 5,
+    "mapped_accounts": 5,
+    "players": [
+      "Ghost",
+      "RCY",
+      "Fayde",
+      "Bignum",
+      "Speeed"
+    ],
+    "matched_players": [
+      "Bignum",
+      "Fayde",
+      "RCY",
+      "Speeed"
+    ],
+    "games_in_window": 375,
+    "last_month": "2026-08",
+    "runner_up": {
+      "team_id": 7554697,
+      "name": "Nigma Galaxy",
+      "overlap": 1
+    },
+    "flags": [],
+    "last_game": "2026-08-16"
+  },
+  {
+    "liquipedia_name": "LGD Gaming",
+    "team_id": 10150538,
+    "opendota_name": "LGD Gaming",
+    "roster_overlap": 4,
+    "roster_size": 5,
+    "mapped_accounts": 4,
+    "players": [
+      "Yuma",
+      "TaiLung",
+      "Wisper",
+      "Thiolicor",
+      "KJ"
+    ],
+    "matched_players": [
+      "TaiLung",
+      "Thiolicor",
+      "Wisper",
+      "Yuma"
+    ],
+    "games_in_window": 103,
+    "last_month": "2026-08",
+    "runner_up": {
+      "team_id": 9303484,
+      "name": "HEROIC",
+      "overlap": 2
+    },
+    "flags": [
+      "unmapped_players=1"
+    ],
+    "last_game": "2026-08-16"
+  }
+]

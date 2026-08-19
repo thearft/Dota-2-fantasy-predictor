@@ -1,0 +1,37 @@
+{
+  "core": {
+    "wins": {
+      "TEAM VISION": 0.051333333333333335,
+      "Team Liquid": 0.062,
+      "BetBoom Team": 0.36933333333333335,
+      "Team Spirit": 0.43066666666666664,
+      "Team Yandex": 0.019333333333333334,
+      "Team Falcons": 0.06666666666666667,
+      "1w Team": 0.0006666666666666666
+    },
+    "median_margin": 0.029317568308318998
+  },
+  "mid": {
+    "wins": {
+      "BetBoom Team": 0.26866666666666666,
+      "Team Falcons": 0.15466666666666667,
+      "Nigma Galaxy": 0.532,
+      "Team Yandex": 0.025333333333333333,
+      "1w Team": 0.018,
+      "Team Liquid": 0.0013333333333333333
+    },
+    "median_margin": 0.01916066578317832
+  },
+  "support": {
+    "wins": {
+      "TEAM VISION": 0.6473333333333333,
+      "Team Yandex": 0.288,
+      "Team Falcons": 0.03333333333333333,
+      "Team Spirit": 0.018666666666666668,
+      "1w Team": 0.002,
+      "Nigma Galaxy": 0.008666666666666666,
+      "Team Liquid": 0.002
+    },
+    "median_margin": 0.07277259625852561
+  }
+}

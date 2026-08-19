@@ -1,0 +1,482 @@
+{
+  "best": {
+    "core": "Team Spirit",
+    "mid": "BetBoom Team",
+    "support": "Team Yandex",
+    "base": 63851.46301733784,
+    "prefix": "elemental",
+    "prefix_ev": 0.02230091925761141,
+    "total": 65275.40933856785,
+    "prefix_table": {
+      "crimson": 0.019572026665709997,
+      "cerulean": 0.017844129169245975,
+      "emerald": 0.009286350260789042,
+      "royal": 0.014708125826414647,
+      "golden": 0.01600919030644038,
+      "elemental": 0.02230091925761141,
+      "otherworldly": 0.018671486011699732,
+      "heroic": 0.01486243821681055
+    },
+    "pct_of_best": 1.0
+  },
+  "top20": [
+    {
+      "core": "Team Spirit",
+      "mid": "BetBoom Team",
+      "support": "Team Yandex",
+      "base": 63851.46301733784,
+      "prefix": "elemental",
+      "prefix_ev": 0.02230091925761141,
+      "total": 65275.40933856785,
+      "prefix_table": {
+        "crimson": 0.019572026665709997,
+        "cerulean": 0.017844129169245975,
+        "emerald": 0.009286350260789042,
+        "royal": 0.014708125826414647,
+        "golden": 0.01600919030644038,
+        "elemental": 0.02230091925761141,
+        "otherworldly": 0.018671486011699732,
+        "heroic": 0.01486243821681055
+      },
+      "pct_of_best": 1.0
+    },
+    {
+      "core": "Team Spirit",
+      "mid": "Team Falcons",
+      "support": "Team Yandex",
+      "base": 63345.51778537374,
+      "prefix": "golden",
+      "prefix_ev": 0.025331732490567655,
+      "total": 64950.16949638933,
+      "prefix_table": {
+        "crimson": 0.023018209184937882,
+        "cerulean": 0.010628044542058752,
+        "emerald": 0.00997437448358768,
+        "royal": 0.011460811656958343,
+        "golden": 0.025331732490567655,
+        "elemental": 0.01882177365898731,
+        "otherworldly": 0.01252663143893362,
+        "heroic": 0.01688021292141014
+      },
+      "pct_of_best": 0.9950174216374259
+    },
+    {
+      "core": "Team Spirit",
+      "mid": "1w Team",
+      "support": "Team Yandex",
+      "base": 63326.248921811915,
+      "prefix": "elemental",
+      "prefix_ev": 0.021410826117699632,
+      "total": 64682.116226163,
+      "prefix_table": {
+        "crimson": 0.019133793993553964,
+        "cerulean": 0.013000777101483016,
+        "emerald": 0.008681486877507853,
+        "royal": 0.013259525830732094,
+        "golden": 0.0210175075962998,
+        "elemental": 0.021410826117699632,
+        "otherworldly": 0.016803679410380044,
+        "heroic": 0.019146732624136915
+      },
+      "pct_of_best": 0.990910924674136
+    },
+    {
+      "core": "Team Spirit",
+      "mid": "Team Yandex",
+      "support": "Team Yandex",
+      "base": 63091.032638646866,
+      "prefix": "elemental",
+      "prefix_ev": 0.024546489159811398,
+      "total": 64639.695987392726,
+      "prefix_table": {
+        "crimson": 0.015705547038316114,
+        "cerulean": 0.014951689687641498,
+        "emerald": 0.010418905609130873,
+        "royal": 0.01719213841152104,
+        "golden": 0.01732552965251171,
+        "elemental": 0.024546489159811398,
+        "otherworldly": 0.015517365009615739,
+        "heroic": 0.019797113285853207
+      },
+      "pct_of_best": 0.9902610591397776
+    },
+    {
+      "core": "Team Spirit",
+      "mid": "BetBoom Team",
+      "support": "TEAM VISION",
+      "base": 63198.03180499189,
+      "prefix": "elemental",
+      "prefix_ev": 0.021482425716591366,
+      "total": 64555.67882867741,
+      "prefix_table": {
+        "crimson": 0.0184143917445261,
+        "cerulean": 0.017597965252524977,
+        "emerald": 0.009486163186603457,
+        "royal": 0.015619767699482423,
+        "golden": 0.016296014683777053,
+        "elemental": 0.021482425716591366,
+        "otherworldly": 0.01870217803051934,
+        "heroic": 0.0133086099382351
+      },
+      "pct_of_best": 0.9889739410723972
+    },
+    {
+      "core": "Team Spirit",
+      "mid": "Team Liquid",
+      "support": "Team Yandex",
+      "base": 63077.59306113234,
+      "prefix": "elemental",
+      "prefix_ev": 0.021403773081113766,
+      "total": 64427.69154951566,
+      "prefix_table": {
+        "crimson": 0.018276861731935056,
+        "cerulean": 0.019269238948139145,
+        "emerald": 0.009134584532678281,
+        "royal": 0.014692276416796771,
+        "golden": 0.017328198394588032,
+        "elemental": 0.021403773081113766,
+        "otherworldly": 0.020512998516054065,
+        "heroic": 0.015942283698489684
+      },
+      "pct_of_best": 0.9870132137409467
+    },
+    {
+      "core": "Team Spirit",
+      "mid": "Nigma Galaxy",
+      "support": "Team Yandex",
+      "base": 63008.81208679834,
+      "prefix": "elemental",
+      "prefix_ev": 0.021401812303985704,
+      "total": 64357.3148565771,
+      "prefix_table": {
+        "crimson": 0.019988447011454216,
+        "cerulean": 0.020428656081643872,
+        "emerald": 0.011919332460803797,
+        "royal": 0.009703427281839202,
+        "golden": 0.01591689668278408,
+        "elemental": 0.021401812303985704,
+        "otherworldly": 0.020993634160352635,
+        "heroic": 0.014668364561277644
+      },
+      "pct_of_best": 0.9859350635822317
+    },
+    {
+      "core": "Team Spirit",
+      "mid": "BetBoom Team",
+      "support": "Team Spirit",
+      "base": 62966.042840562506,
+      "prefix": "elemental",
+      "prefix_ev": 0.021333277282869413,
+      "total": 64309.31489188526,
+      "prefix_table": {
+        "crimson": 0.018132103544264006,
+        "cerulean": 0.015255334453419023,
+        "emerald": 0.011105884746231795,
+        "royal": 0.015944183349539204,
+        "golden": 0.01608354548988194,
+        "elemental": 0.021333277282869413,
+        "otherworldly": 0.019165329503599417,
+        "heroic": 0.016092621053737505
+      },
+      "pct_of_best": 0.9851997182940411
+    },
+    {
+      "core": "Team Spirit",
+      "mid": "Team Falcons",
+      "support": "TEAM VISION",
+      "base": 62692.086573027795,
+      "prefix": "golden",
+      "prefix_ev": 0.025718039239740524,
+      "total": 64304.40411553413,
+      "prefix_table": {
+        "crimson": 0.021887150877228728,
+        "cerulean": 0.010304681721124493,
+        "emerald": 0.01018297114797627,
+        "royal": 0.012345964451954933,
+        "golden": 0.025718039239740524,
+        "elemental": 0.017960411944680683,
+        "otherworldly": 0.01249352415689678,
+        "heroic": 0.01533487574580685
+      },
+      "pct_of_best": 0.9851244866501357
+    },
+    {
+      "core": "Team Spirit",
+      "mid": "Team Falcons",
+      "support": "Team Spirit",
+      "base": 62460.09760859841,
+      "prefix": "golden",
+      "prefix_ev": 0.02553884421645269,
+      "total": 64055.25631116882,
+      "prefix_table": {
+        "crimson": 0.02161547456281573,
+        "cerulean": 0.007915986245737866,
+        "emerald": 0.011818401010907571,
+        "royal": 0.01266084842184129,
+        "golden": 0.02553884421645269,
+        "elemental": 0.017796973919672134,
+        "otherworldly": 0.01293736714425022,
+        "heroic": 0.018148964119077134
+      },
+      "pct_of_best": 0.9813076158424318
+    },
+    {
+      "core": "Team Spirit",
+      "mid": "1w Team",
+      "support": "TEAM VISION",
+      "base": 62672.81770946596,
+      "prefix": "golden",
+      "prefix_ev": 0.021358952703476847,
+      "total": 64011.443458716065,
+      "prefix_table": {
+        "crimson": 0.01796188875364144,
+        "cerulean": 0.012702053138912497,
+        "emerald": 0.008876667938036096,
+        "royal": 0.014163704288133057,
+        "golden": 0.021358952703476847,
+        "elemental": 0.020576193219597496,
+        "otherworldly": 0.01681515475289499,
+        "heroic": 0.01762455122609405
+      },
+      "pct_of_best": 0.9806364158775949
+    },
+    {
+      "core": "Team Spirit",
+      "mid": "Team Yandex",
+      "support": "TEAM VISION",
+      "base": 62437.60142630092,
+      "prefix": "elemental",
+      "prefix_ev": 0.02374152781879499,
+      "total": 63919.96547750227,
+      "prefix_table": {
+        "crimson": 0.014493349175024936,
+        "cerulean": 0.014672257344362408,
+        "emerald": 0.010633004651208307,
+        "royal": 0.018140879267842844,
+        "golden": 0.017629623225973903,
+        "elemental": 0.02374152781879499,
+        "otherworldly": 0.015515421854754163,
+        "heroic": 0.018276003952912005
+      },
+      "pct_of_best": 0.9792350002121746
+    },
+    {
+      "core": "Team Spirit",
+      "mid": "TEAM VISION",
+      "support": "Team Yandex",
+      "base": 62523.719752876495,
+      "prefix": "elemental",
+      "prefix_ev": 0.020825861322598647,
+      "total": 63825.83006982292,
+      "prefix_table": {
+        "crimson": 0.020186693605795454,
+        "cerulean": 0.015274111184838826,
+        "emerald": 0.00960511302610809,
+        "royal": 0.012573192990841796,
+        "golden": 0.0180011805131017,
+        "elemental": 0.020825861322598647,
+        "otherworldly": 0.016432062941652847,
+        "heroic": 0.01759237954734012
+      },
+      "pct_of_best": 0.9777928735578462
+    },
+    {
+      "core": "Team Spirit",
+      "mid": "BetBoom Team",
+      "support": "Team Liquid",
+      "base": 62431.003084086486,
+      "prefix": "elemental",
+      "prefix_ev": 0.022151254908366738,
+      "total": 63813.92814758711,
+      "prefix_table": {
+        "crimson": 0.019307510283343644,
+        "cerulean": 0.01661601376911067,
+        "emerald": 0.009477111690213032,
+        "royal": 0.015395354153751244,
+        "golden": 0.014797303644581757,
+        "elemental": 0.022151254908366738,
+        "otherworldly": 0.019102645086924906,
+        "heroic": 0.014318056213499462
+      },
+      "pct_of_best": 0.977610539622963
+    },
+    {
+      "core": "Team Spirit",
+      "mid": "1w Team",
+      "support": "Team Spirit",
+      "base": 62440.828745036575,
+      "prefix": "golden",
+      "prefix_ev": 0.021163506889220106,
+      "total": 63762.295654350775,
+      "prefix_table": {
+        "crimson": 0.017675544914671076,
+        "cerulean": 0.010321527578557624,
+        "emerald": 0.010507749123035528,
+        "royal": 0.014485438952461622,
+        "golden": 0.021163506889220106,
+        "elemental": 0.020422423277736943,
+        "otherworldly": 0.017275191038398058,
+        "heroic": 0.020448014935025825
+      },
+      "pct_of_best": 0.9768195450698912
+    },
+    {
+      "core": "Team Spirit",
+      "mid": "Team Liquid",
+      "support": "TEAM VISION",
+      "base": 62424.161848786396,
+      "prefix": "elemental",
+      "prefix_ev": 0.02056574173872991,
+      "total": 63707.96103962522,
+      "prefix_table": {
+        "crimson": 0.017091318385118737,
+        "cerulean": 0.019034940827115817,
+        "emerald": 0.009335285908650369,
+        "royal": 0.015615053974138987,
+        "golden": 0.017632385373045182,
+        "elemental": 0.02056574173872991,
+        "otherworldly": 0.02056334724059769,
+        "heroic": 0.014380496061471333
+      },
+      "pct_of_best": 0.975987154813344
+    },
+    {
+      "core": "Team Spirit",
+      "mid": "Team Yandex",
+      "support": "Team Spirit",
+      "base": 62205.61246187153,
+      "prefix": "elemental",
+      "prefix_ev": 0.023598981197048542,
+      "total": 63673.60154071012,
+      "prefix_table": {
+        "crimson": 0.014192987056932735,
+        "cerulean": 0.012290078030642235,
+        "emerald": 0.012276803460194469,
+        "royal": 0.018478662933174624,
+        "golden": 0.01741953025552929,
+        "elemental": 0.023598981197048542,
+        "otherworldly": 0.015972350451799122,
+        "heroic": 0.021112573464527346
+      },
+      "pct_of_best": 0.9754607774338183
+    },
+    {
+      "core": "Team Spirit",
+      "mid": "Nigma Galaxy",
+      "support": "TEAM VISION",
+      "base": 62355.38087445239,
+      "prefix": "otherworldly",
+      "prefix_ev": 0.021049075073599603,
+      "total": 63667.90396772164,
+      "prefix_table": {
+        "crimson": 0.018819531907512524,
+        "cerulean": 0.020206249221321925,
+        "emerald": 0.012149437003354788,
+        "royal": 0.010574943822823991,
+        "golden": 0.01620662995573686,
+        "elemental": 0.020562836025585077,
+        "otherworldly": 0.021049075073599603,
+        "heroic": 0.013091504611518099
+      },
+      "pct_of_best": 0.9753734922977125
+    },
+    {
+      "core": "Team Spirit",
+      "mid": "Team Spirit",
+      "support": "Team Yandex",
+      "base": 62390.35780220821,
+      "prefix": "golden",
+      "prefix_ev": 0.019425430799591293,
+      "total": 63602.31738025675,
+      "prefix_table": {
+        "crimson": 0.01808321165029638,
+        "cerulean": 0.01795132867867863,
+        "emerald": 0.009195548466342691,
+        "royal": 0.012228830224738052,
+        "golden": 0.019425430799591293,
+        "elemental": 0.019144863825045662,
+        "otherworldly": 0.016166920687352565,
+        "heroic": 0.017603050963539084
+      },
+      "pct_of_best": 0.9743687251406854
+    },
+    {
+      "core": "Team Spirit",
+      "mid": "Team Liquid",
+      "support": "Team Spirit",
+      "base": 62192.17288435701,
+      "prefix": "otherworldly",
+      "prefix_ev": 0.021039204327442582,
+      "total": 63500.646717238626,
+      "prefix_table": {
+        "crimson": 0.016800582292600747,
+        "cerulean": 0.01666852039259704,
+        "emerald": 0.010974599193932224,
+        "royal": 0.015943488811515458,
+        "golden": 0.01742225730536853,
+        "elemental": 0.020411318010008766,
+        "otherworldly": 0.021039204327442582,
+        "heroic": 0.01720314754279941
+      },
+      "pct_of_best": 0.9728111605991782
+    }
+  ],
+  "suffix": [
+    {
+      "suffix": "the Clutch",
+      "bonus_pct": 16,
+      "condition": "the last possible game of a match",
+      "ev": 0.04030516820523644,
+      "basis": "priced through the full scoring pipeline"
+    },
+    {
+      "suffix": "the Lucky",
+      "bonus_pct": 21,
+      "condition": "the game duration ends in the digit 8",
+      "ev": 0.02932986306164853,
+      "basis": "priced through the full scoring pipeline"
+    },
+    {
+      "suffix": "the Underdog",
+      "bonus_pct": 6,
+      "condition": "that player's team loses the game",
+      "ev": 0.014988550000614831,
+      "basis": "priced through the full scoring pipeline"
+    },
+    {
+      "suffix": "the Tormented",
+      "bonus_pct": 23,
+      "condition": "any roster player dies to a Tormentor",
+      "ev": 0.0004220183486238532,
+      "basis": "measured p=0.183% over 109 games"
+    },
+    {
+      "suffix": "the Cruel",
+      "bonus_pct": 13,
+      "condition": "a player is killed at their own fountain",
+      "ev": 0.00035779816513761473,
+      "basis": "measured p=0.275% over 109 games"
+    },
+    {
+      "suffix": "the Flayed Twins Acolyte",
+      "bonus_pct": 9,
+      "condition": "first blood happens before the starting horn",
+      "ev": 0.0,
+      "basis": "measured p=0.000% over 109 games"
+    },
+    {
+      "suffix": "the Patient",
+      "bonus_pct": 23,
+      "condition": "first blood does not happen before 10:00",
+      "ev": 0.0,
+      "basis": "measured p=0.000% over 109 games"
+    },
+    {
+      "suffix": "the Decisive",
+      "bonus_pct": 24,
+      "condition": "the game ends before 25:00",
+      "ev": 0.0,
+      "basis": "priced through the full scoring pipeline"
+    }
+  ]
+}
